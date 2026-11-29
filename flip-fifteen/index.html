@@ -9,6 +9,7 @@
 <meta property="og:description" content="Slide the tiles home, flip the picture, guess the face. New puzzle every 24 hours.">
 <meta property="og:url" content="https://workwithadrian.github.io/flip-fifteen/">
 <meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23c8102e%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e3b23c%22 font-family=%22Georgia%22 font-weight=%22900%22%3E15%3C/text%3E%3C/svg%3E">
 <style>
 :root{--red:#c8102e;--red2:#9e0b23;--ivory:#f7f1e3;--ivory2:#d9cfb8;--gold:#e3b23c;--gold2:#a87a12;--ink:#14110f;--card:#1f1a17;--text:#f4ede0;--muted:#b3a894;--ok:#3fae5a;--bad:#e0533d}
 *{box-sizing:border-box}
@@ -320,7 +321,7 @@ function showWin(){
   el("winBreak").innerHTML=parts.join("<br>");
   el("winFact").textContent=secret.fact;
   el("shareText").textContent=shareText();
-  el("winCredit").innerHTML='Photo: '+secret.credit.replace(/&/g,"&amp;").replace(/</g,"&lt;")+' <a href="'+secret.source+'" target="_blank" rel="noopener">Source</a>';
+  el("winCredit").innerHTML='Photo: '+secret.credit.replace(/&/g,"&").replace(/</g,"<")+' <a href="'+secret.source+'" target="_blank" rel="noopener">Source</a>';
 }
 el("shareBtn").addEventListener("click",function(){
   var t=shareText(),fb=el("shareFb");
