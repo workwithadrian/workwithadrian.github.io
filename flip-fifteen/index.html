@@ -111,7 +111,7 @@ footer a{color:var(--gold)}
   <div class="credit" id="winCredit"></div>
 </div>
 <div class="next">New puzzle every 24 hours<b id="countdown">--:--:--</b></div>
-<div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Each tile shows its number until it reaches its home square, then it flips over to show its piece of a hidden photo. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus.</div>
+<div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Tiles flip in order: tile 1 shows its piece of a hidden photo once it's home, then 2 once 1 and 2 are both home, and so on. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus.</div>
 <footer>🧠 A Flippin' Mind game by Adrian Loepp<br>More: <a href="https://workwithadrian.github.io/history-mystery/">History Mystery</a> · <a href="https://workwithadrian.github.io/five-still-alive/">Five That Are Still Alive</a><br>Photos are public domain, via Wikimedia Commons. Credit shown after each puzzle.</footer>
 </div>
 <script>
@@ -137,6 +137,9 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a
 function solved(){var b=[];for(var i=0;i<16;i++)b.push(i<15?i+1:0);return b;}
 function neighbors(i){var r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o;}
 function homeCount(b){var n=0;for(var i=0;i<16;i++)if(b[i]!==0&&b[i]===i+1)n++;return n;}
+// revealed = longest run 1..k all in their home squares; anything home out of order stays a plain number
+function revealedCount(b){var k=0;while(k<15&&b[k]===k+1)k++;return k;}
+function revealedMask(b){var k=revealedCount(b),m=[];for(var i=0;i<16;i++)m.push(i<k);return m;}
 function scramble(seedStr,steps){
   var rnd=mulberry(hashStr("flip15|"+seedStr));
   for(var attempt=0;attempt<50;attempt++){
@@ -146,7 +149,7 @@ function scramble(seedStr,steps){
       var pick=opts[Math.floor(rnd()*opts.length)];
       b[blank]=b[pick];b[pick]=0;prev=blank;blank=pick;
     }
-    if(homeCount(b)===0)return b;
+    if(b[0]!==1&&homeCount(b)===0)return b;
   }
   return b;
 }
@@ -215,11 +218,10 @@ function loadImg(pz){
   x.send();
 }
 function render(){
-  var b=st.board;
+  var b=st.board,h=revealedCount(b);
   for(var i=0;i<16;i++){var v=b[i];if(!v)continue;var t=tiles[v];var r=Math.floor(i/N),c=i%N;
     t.style.transform="translate("+(c*100)+"%,"+(r*100)+"%)";t.dataset.pos=i;
-    t.classList.toggle("home",v===i+1||st.done);}
-  var h=homeCount(b);
+    t.classList.toggle("home",v<=h||st.done);}
   el("sMoves").textContent=st.moves;
   el("sRevealed").textContent=(st.done?st.revealedAtGuess:h)+"/15";
   el("sPts").textContent=st.done?"—":guessPoints(h);
@@ -271,8 +273,8 @@ function doGuess(text){
   text=(text||"").trim();if(!text)return null;
   var fb=el("fb");
   if(matches(text,secret.aliases)){
-    st.revealedAtGuess=homeCount(st.board);st.movesAtGuess=st.moves;
-    st.homeAtGuess=st.board.map(function(v,i){return v!==0&&v===i+1;});
+    st.revealedAtGuess=revealedCount(st.board);st.movesAtGuess=st.moves;
+    st.homeAtGuess=revealedMask(st.board);
     st.done=true;save();fb.textContent="";render();
     setTimeout(function(){el("win").scrollIntoView({behavior:"smooth",block:"start"});},350);
     return true;
@@ -287,7 +289,7 @@ el("guessIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preve
 el("hintBtn").addEventListener("click",function(){if(st.done)return;st.hint=true;save();render();});
 el("giveBtn").addEventListener("click",function(){
   if(st.done)return;if(!window.__ffNoConfirm&&!confirm("Give up and see who it is? Your score will be 0."))return;
-  st.gaveUp=true;st.revealedAtGuess=homeCount(st.board);st.movesAtGuess=st.moves;st.homeAtGuess=st.board.map(function(v,i){return v!==0&&v===i+1;});st.done=true;save();render();
+  st.gaveUp=true;st.revealedAtGuess=revealedCount(st.board);st.movesAtGuess=st.moves;st.homeAtGuess=revealedMask(st.board);st.done=true;save();render();
 });
 
 function prettyDate(k){var p=k.split("-");return MONTHS[+p[1]-1]+" "+(+p[2]);}
@@ -340,7 +342,7 @@ function tick(){
 }
 function start(key){
   dateKey=key;cur=pickPuzzle(key);secret=dec(cur.s);
-  storeKey="flip15:"+cur.date;
+  storeKey="flip15v2:"+cur.date;
   st=load()||newState();
   el("dateLabel").textContent=prettyDate(cur.date);
   el("fallback").style.display=cur.date!==key?"block":"none";
@@ -355,13 +357,13 @@ window.__ff={
   board:function(){return st.board.slice();},
   state:function(){return JSON.parse(JSON.stringify(st));},
   puzzleDate:function(){return cur.date;},
-  setDate:function(k,keep){pinned=true;if(!keep)try{localStorage.removeItem("flip15:"+pickPuzzle(k).date);}catch(e){}start(k);},
+  setDate:function(k,keep){pinned=true;if(!keep)try{localStorage.removeItem("flip15v2:"+pickPuzzle(k).date);}catch(e){}start(k);},
   setNow:function(iso){fakeNow=iso;pinned=false;tick();if(iso)start(localKey(now()));},
   setBoard:function(b){st.board=b.slice();st.done=false;save();render();},
   reset:function(){try{localStorage.removeItem(storeKey);}catch(e){}st=newState();save();render();},
   tryMove:tryMove,moveDir:moveDir,guess:doGuess,score:function(){return totalScore(st);},
   guessPoints:guessPoints,moveBonus:moveBonus,matches:function(g){return matches(g,secret.aliases);},
-  isSolvable:isSolvable,scramble:scramble,homeCount:homeCount,shareText:shareText,
+  isSolvable:isSolvable,scramble:scramble,homeCount:homeCount,revealedCount:revealedCount,shareText:shareText,
   dates:function(){return PUZZLES.map(function(p){return p.date;});},
   answer:function(){return secret.answer;},imgUrl:function(){return imgUrl;}
 };
