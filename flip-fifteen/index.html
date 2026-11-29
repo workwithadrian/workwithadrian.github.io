@@ -74,6 +74,13 @@ button{font:inherit;cursor:pointer;border:0;border-radius:9px}
 .rules b{color:var(--text)}
 footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
 footer a{color:var(--gold)}
+.badge{display:none;margin:6px auto 0;width:max-content;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px;box-shadow:inset 0 -2px 0 var(--red2)}
+.practice .badge{display:block}
+.practice .daily-only{display:none!important}
+.practice-only{display:none!important}
+.practice .practice-only{display:block!important}
+.btn.wide{display:block;width:100%;margin-top:10px}
+.plink{display:block;margin-top:10px;font-size:14px;color:var(--gold)}
 .fallback{display:none;font-size:12.5px;text-align:center;color:var(--gold);margin-top:6px}
 @media (min-width:700px){.wrap{max-width:500px;padding-top:28px}.logo{font-size:42px}}
 </style>
@@ -84,6 +91,7 @@ footer a{color:var(--gold)}
   <h1 class="logo"><span class="f">Flip</span><span class="n">15</span></h1>
   <p class="sub">Slide tiles home. They flip to reveal a face. Guess who it is, the sooner the better.</p>
   <div class="date" id="dateLabel"></div>
+  <div class="badge" id="badge">Practice</div>
   <div class="fallback" id="fallback">New puzzle coming soon. Here's the latest one.</div>
 </header>
 <div class="stats">
@@ -109,17 +117,20 @@ footer a{color:var(--gold)}
   <p class="fact" id="winFact"></p>
   <div class="share" id="shareText"></div>
   <button class="btn red" id="shareBtn">Share my score</button>
+  <button class="btn wide practice-only" id="nextBtn">Next person ➜</button>
+  <a class="plink daily-only" id="practiceLink" href="?practice">Want more? Practice with a new person ➜</a>
   <div class="fb ok" id="shareFb"></div>
   <div class="credit" id="winCredit"></div>
 </div>
-<div class="next">New puzzle every 24 hours<b id="countdown">--:--:--</b></div>
+<div class="next daily-only">New puzzle every 24 hours<b id="countdown">--:--:--</b></div>
+<div class="next practice-only">Practice rounds don't count toward your daily score. <a class="plink" href="./">Play today's puzzle ➜</a></div>
 <div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Tiles flip in order: tile 1 shows its piece of a hidden photo once it's home, then 2 once 1 and 2 are both home, and so on. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus. Stuck? One obscure clue is available for 50 points.</div>
 <footer>🧠 A Flippin' Mind game by Adrian Loepp<br>More: <a href="https://workwithadrian.github.io/history-mystery/">History Mystery</a> · <a href="https://workwithadrian.github.io/five-still-alive/">Five That Are Still Alive</a><br>Photos are public domain, via Wikimedia Commons. Credit shown after each puzzle.</footer>
 </div>
 <script>
 (function(){
 "use strict";
-var PUZZLES=[{"date": "2026-11-28", "img": "img/p1128.b64", "s": "eyJhbnN3ZXIiOiAiQWJyYWhhbSBMaW5jb2xuIiwgImFsaWFzZXMiOiBbImFicmFoYW0gbGluY29sbiIsICJhYmUgbGluY29sbiIsICJsaW5jb2xuIiwgImhvbmVzdCBhYmUiLCAicHJlc2lkZW50IGxpbmNvbG4iLCAicHJlc2lkZW50IGFicmFoYW0gbGluY29sbiIsICJhIGxpbmNvbG4iXSwgImNsdWUiOiAiSG9sZHMgVS5TLiBQYXRlbnQgTm8uIDYsNDY5LCBmb3IgYSBkZXZpY2UgdGhhdCBsaWZ0cyBib2F0cyBvdmVyIHJpdmVyIHNob2Fscy4iLCAiZmFjdCI6ICJBcyBhIHlvdW5nIG1hbiBpbiBOZXcgU2FsZW0sIElsbGlub2lzLCBMaW5jb2xuIG1hZGUgaGlzIG5hbWUgYnkgd2lubmluZyBhIHdyZXN0bGluZyBtYXRjaCBhZ2FpbnN0IHRoZSBsZWFkZXIgb2YgYSByb3VnaCBnYW5nIGNhbGxlZCB0aGUgQ2xhcnkncyBHcm92ZSBib3lzLiBUaGlzIHBvcnRyYWl0IHdhcyB0YWtlbiAxMSBkYXlzIGJlZm9yZSB0aGUgR2V0dHlzYnVyZyBBZGRyZXNzLiIsICJjcmVkaXQiOiAiQWxleGFuZGVyIEdhcmRuZXIsIDggTm92ZW1iZXIgMTg2My4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpBYnJhaGFtX0xpbmNvbG5fTy03N19tYXR0ZV9jb2xsb2Rpb25fcHJpbnQuanBnIn0="}, {"date": "2026-11-29", "img": "img/p1129.b64", "s": "eyJhbnN3ZXIiOiAiQWxiZXJ0IEVpbnN0ZWluIiwgImFsaWFzZXMiOiBbImFsYmVydCBlaW5zdGVpbiIsICJlaW5zdGVpbiIsICJwcm9mZXNzb3IgZWluc3RlaW4iLCAiZHIgZWluc3RlaW4iLCAiZHIgYWxiZXJ0IGVpbnN0ZWluIiwgImEgZWluc3RlaW4iXSwgImNsdWUiOiAiQ28taW52ZW50ZWQsIHdpdGggYSBmb3JtZXIgc3R1ZGVudCwgYSByZWZyaWdlcmF0b3IgdGhhdCBoYXMgbm8gbW92aW5nIHBhcnRzLiIsICJmYWN0IjogIkVpbnN0ZWluJ3MgMTkyMSBOb2JlbCBQcml6ZSBpbiBQaHlzaWNzIHdhcyBmb3IgZXhwbGFpbmluZyB0aGUgcGhvdG9lbGVjdHJpYyBlZmZlY3QsIG5vdCBmb3IgcmVsYXRpdml0eS4gVGhpcyBwaG90byB3YXMgdGFrZW4gZHVyaW5nIGEgbGVjdHVyZSBpbiBWaWVubmEgdGhhdCBzYW1lIHllYXIuIiwgImNyZWRpdCI6ICJGZXJkaW5hbmQgU2NobXV0emVyLCAxOTIxIChyZXN0b3JhdGlvbikuIFB1YmxpYyBkb21haW4gKFBELUF1c3RyaWEgLyBQRC1VUy1leHBpcmVkKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOkVpbnN0ZWluXzE5MjFfYnlfRl9TY2htdXR6ZXJfLV9yZXN0b3JhdGlvbi5qcGcifQ=="}, {"date": "2026-11-30", "img": "img/p1130.b64", "s": "eyJhbnN3ZXIiOiAiQW1lbGlhIEVhcmhhcnQiLCAiYWxpYXNlcyI6IFsiYW1lbGlhIGVhcmhhcnQiLCAiZWFyaGFydCIsICJhbWVsaWEiLCAiYW1lbGlhIG1hcnkgZWFyaGFydCIsICJsYWR5IGxpbmR5Il0sICJjbHVlIjogIk9uY2Ugd29ya2VkIGFzIGEgUmVkIENyb3NzIG51cnNlJ3MgYWlkZSBhdCBhIG1pbGl0YXJ5IGhvc3BpdGFsIGluIFRvcm9udG8sIGFuZCBsYXRlciBzb2xkIGhlciBvd24gbGluZSBvZiBjbG90aGVzLiIsICJmYWN0IjogIkluIDE5MzIgRWFyaGFydCBiZWNhbWUgdGhlIGZpcnN0IHdvbWFuIHRvIGZseSBzb2xvIG5vbnN0b3AgYWNyb3NzIHRoZSBBdGxhbnRpYy4gVGhpcyBwaG90bywgdGFrZW4gaW4gTWFyY2ggMTkzNyB1bmRlciBoZXIgTG9ja2hlZWQgRWxlY3RyYSwgY2FtZSBqdXN0IG1vbnRocyBiZWZvcmUgc2hlIHZhbmlzaGVkIG92ZXIgdGhlIFBhY2lmaWMuIiwgImNyZWRpdCI6ICJVbmRlcndvb2QgJiBVbmRlcndvb2QsIE1hcmNoIDE5MzcgKGNyb3BwZWQpLiBQdWJsaWMgZG9tYWluIChQRC1VUy1ubyBub3RpY2UpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6QW1lbGlhX0VhcmhhcnRfc3RhbmRpbmdfdW5kZXJfbm9zZV9vZl9oZXJfTG9ja2hlZWRfTW9kZWxfMTAtRV9FbGVjdHJhLF9zbWFsbF8oY3JvcHBlZCkuanBnIn0="}];
+var PUZZLES=[{"id": "d1128", "img": "img/p1128.b64", "s": "eyJhbnN3ZXIiOiAiQWJyYWhhbSBMaW5jb2xuIiwgImFsaWFzZXMiOiBbImFicmFoYW0gbGluY29sbiIsICJhYmUgbGluY29sbiIsICJsaW5jb2xuIiwgImhvbmVzdCBhYmUiLCAicHJlc2lkZW50IGxpbmNvbG4iLCAicHJlc2lkZW50IGFicmFoYW0gbGluY29sbiIsICJhIGxpbmNvbG4iXSwgImNsdWUiOiAiSG9sZHMgVS5TLiBQYXRlbnQgTm8uIDYsNDY5LCBmb3IgYSBkZXZpY2UgdGhhdCBsaWZ0cyBib2F0cyBvdmVyIHJpdmVyIHNob2Fscy4iLCAiZmFjdCI6ICJBcyBhIHlvdW5nIG1hbiBpbiBOZXcgU2FsZW0sIElsbGlub2lzLCBMaW5jb2xuIG1hZGUgaGlzIG5hbWUgYnkgd2lubmluZyBhIHdyZXN0bGluZyBtYXRjaCBhZ2FpbnN0IHRoZSBsZWFkZXIgb2YgYSByb3VnaCBnYW5nIGNhbGxlZCB0aGUgQ2xhcnkncyBHcm92ZSBib3lzLiBUaGlzIHBvcnRyYWl0IHdhcyB0YWtlbiAxMSBkYXlzIGJlZm9yZSB0aGUgR2V0dHlzYnVyZyBBZGRyZXNzLiIsICJjcmVkaXQiOiAiQWxleGFuZGVyIEdhcmRuZXIsIDggTm92ZW1iZXIgMTg2My4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpBYnJhaGFtX0xpbmNvbG5fTy03N19tYXR0ZV9jb2xsb2Rpb25fcHJpbnQuanBnIn0=", "date": "2026-11-28"}, {"id": "d1129", "img": "img/p1129.b64", "s": "eyJhbnN3ZXIiOiAiQWxiZXJ0IEVpbnN0ZWluIiwgImFsaWFzZXMiOiBbImFsYmVydCBlaW5zdGVpbiIsICJlaW5zdGVpbiIsICJwcm9mZXNzb3IgZWluc3RlaW4iLCAiZHIgZWluc3RlaW4iLCAiZHIgYWxiZXJ0IGVpbnN0ZWluIiwgImEgZWluc3RlaW4iXSwgImNsdWUiOiAiQ28taW52ZW50ZWQsIHdpdGggYSBmb3JtZXIgc3R1ZGVudCwgYSByZWZyaWdlcmF0b3IgdGhhdCBoYXMgbm8gbW92aW5nIHBhcnRzLiIsICJmYWN0IjogIkVpbnN0ZWluJ3MgMTkyMSBOb2JlbCBQcml6ZSBpbiBQaHlzaWNzIHdhcyBmb3IgZXhwbGFpbmluZyB0aGUgcGhvdG9lbGVjdHJpYyBlZmZlY3QsIG5vdCBmb3IgcmVsYXRpdml0eS4gVGhpcyBwaG90byB3YXMgdGFrZW4gZHVyaW5nIGEgbGVjdHVyZSBpbiBWaWVubmEgdGhhdCBzYW1lIHllYXIuIiwgImNyZWRpdCI6ICJGZXJkaW5hbmQgU2NobXV0emVyLCAxOTIxIChyZXN0b3JhdGlvbikuIFB1YmxpYyBkb21haW4gKFBELUF1c3RyaWEgLyBQRC1VUy1leHBpcmVkKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOkVpbnN0ZWluXzE5MjFfYnlfRl9TY2htdXR6ZXJfLV9yZXN0b3JhdGlvbi5qcGcifQ==", "date": "2026-11-29"}, {"id": "d1130", "img": "img/p1130.b64", "s": "eyJhbnN3ZXIiOiAiQW1lbGlhIEVhcmhhcnQiLCAiYWxpYXNlcyI6IFsiYW1lbGlhIGVhcmhhcnQiLCAiZWFyaGFydCIsICJhbWVsaWEiLCAiYW1lbGlhIG1hcnkgZWFyaGFydCIsICJsYWR5IGxpbmR5Il0sICJjbHVlIjogIk9uY2Ugd29ya2VkIGFzIGEgUmVkIENyb3NzIG51cnNlJ3MgYWlkZSBhdCBhIG1pbGl0YXJ5IGhvc3BpdGFsIGluIFRvcm9udG8sIGFuZCBsYXRlciBzb2xkIGhlciBvd24gbGluZSBvZiBjbG90aGVzLiIsICJmYWN0IjogIkluIDE5MzIgRWFyaGFydCBiZWNhbWUgdGhlIGZpcnN0IHdvbWFuIHRvIGZseSBzb2xvIG5vbnN0b3AgYWNyb3NzIHRoZSBBdGxhbnRpYy4gVGhpcyBwaG90bywgdGFrZW4gaW4gTWFyY2ggMTkzNyB1bmRlciBoZXIgTG9ja2hlZWQgRWxlY3RyYSwgY2FtZSBqdXN0IG1vbnRocyBiZWZvcmUgc2hlIHZhbmlzaGVkIG92ZXIgdGhlIFBhY2lmaWMuIiwgImNyZWRpdCI6ICJVbmRlcndvb2QgJiBVbmRlcndvb2QsIE1hcmNoIDE5MzcgKGNyb3BwZWQpLiBQdWJsaWMgZG9tYWluIChQRC1VUy1ubyBub3RpY2UpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6QW1lbGlhX0VhcmhhcnRfc3RhbmRpbmdfdW5kZXJfbm9zZV9vZl9oZXJfTG9ja2hlZWRfTW9kZWxfMTAtRV9FbGVjdHJhLF9zbWFsbF8oY3JvcHBlZCkuanBnIn0=", "date": "2026-11-30"}, {"id": "q01", "img": "img/q01.b64", "s": "eyJhbnN3ZXIiOiAiVGhvbWFzIEVkaXNvbiIsICJhbGlhc2VzIjogWyJ0aG9tYXMgZWRpc29uIiwgImVkaXNvbiIsICJ0aG9tYXMgYWx2YSBlZGlzb24iLCAidG9tIGVkaXNvbiIsICJ0aG9tYXMgYSBlZGlzb24iXSwgImNsdWUiOiAiQXMgYSB0ZWVuYWdlciBoZSBwcmludGVkIGhpcyBvd24gbmV3c3BhcGVyIGFuZCBzb2xkIGl0IHRvIHBhc3NlbmdlcnMgb24gdHJhaW5zLiIsICJmYWN0IjogIldoZW4gRWRpc29uIGRpZWQsIGhpcyBzb24gaGFkIHRlc3QgdHViZXMgYnkgaGlzIGJlZHNpZGUgc2VhbGVkLiBPbmUsIGxhYmVsZWQgXCJFZGlzb24ncyBsYXN0IGJyZWF0aCxcIiBpcyBvbiBkaXNwbGF5IGF0IHRoZSBIZW5yeSBGb3JkIE11c2V1bS4iLCAiY3JlZGl0IjogIkxvdWlzIEJhY2hyYWNoLCBCYWNocmFjaCBTdHVkaW9zLCBjLiAxOTIyIChyZXN0b3JlZCBieSBNaWNoZWwgVnVpamxzdGVrZSkuIFB1YmxpYyBkb21haW4gKFBELVVTKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOlRob21hc19FZGlzb24yLmpwZyJ9"}, {"id": "q02", "img": "img/q02.b64", "s": "eyJhbnN3ZXIiOiAiTmlrb2xhIFRlc2xhIiwgImFsaWFzZXMiOiBbIm5pa29sYSB0ZXNsYSIsICJ0ZXNsYSIsICJuaWNvbGEgdGVzbGEiLCAibmlrb2xhaSB0ZXNsYSJdLCAiY2x1ZSI6ICJTcGVudCBvdmVyICQyLDAwMCBudXJzaW5nIGFuIGluanVyZWQgd2hpdGUgcGlnZW9uIGJhY2sgdG8gaGVhbHRoLCBidWlsZGluZyBhIGRldmljZSB0byBzdXBwb3J0IGl0IHdoaWxlIGl0IGhlYWxlZC4iLCAiZmFjdCI6ICJUZXNsYSBhbmQgTWFyayBUd2FpbiB3ZXJlIGNsb3NlIGZyaWVuZHMsIGFuZCBUd2FpbiBzcGVudCBtYW55IGhvdXJzIGluIFRlc2xhJ3MgTmV3IFlvcmsgbGFib3JhdG9yeS4iLCAiY3JlZGl0IjogIk5hcG9sZW9uIFNhcm9ueSwgYy4gMTg5MC4gUHVibGljIGRvbWFpbiAoUEQtb2xkLTEwMCAvIFBELVVTLWV4cGlyZWQpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6VGVzbGFfY2lyY2FfMTg5MC5qcGVnIn0="}, {"id": "q03", "img": "img/q03.b64", "s": "eyJhbnN3ZXIiOiAiTWFyayBUd2FpbiIsICJhbGlhc2VzIjogWyJtYXJrIHR3YWluIiwgInR3YWluIiwgInNhbXVlbCBjbGVtZW5zIiwgInNhbXVlbCBsYW5naG9ybmUgY2xlbWVucyIsICJzYW0gY2xlbWVucyIsICJzYW11ZWwgbCBjbGVtZW5zIiwgImNsZW1lbnMiXSwgImNsdWUiOiAiUGF0ZW50ZWQgYSBzZWxmLXBhc3Rpbmcgc2NyYXBib29rIHRoYXQgc29sZCBtb3JlIHRoYW4gMjUsMDAwIGNvcGllcywgcGx1cyBhIHJlcGxhY2VtZW50IGZvciBzdXNwZW5kZXJzLiIsICJmYWN0IjogIkhlIHdhcyBib3JuIGp1c3QgYWZ0ZXIgYW4gYXBwZWFyYW5jZSBvZiBIYWxsZXkncyBDb21ldCBhbmQgcHJlZGljdGVkIGhlIHdvdWxkICdnbyBvdXQgd2l0aCBpdC4nIEhlIGRpZWQgdGhlIGRheSBhZnRlciB0aGUgY29tZXQncyBuZXh0IGNsb3Nlc3QgYXBwcm9hY2ggdG8gdGhlIFN1bi4iLCAiY3JlZGl0IjogIkEuRi4gQnJhZGxleSwgTmV3IFlvcmssIDE5MDcuIFB1YmxpYyBkb21haW4gKFBELVVTKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOk1hcmtfVHdhaW5fYnlfQUZfQnJhZGxleS5qcGcifQ=="}, {"id": "q04", "img": "img/q04.b64", "s": "eyJhbnN3ZXIiOiAiTWFyaWUgQ3VyaWUiLCAiYWxpYXNlcyI6IFsibWFyaWUgY3VyaWUiLCAiY3VyaWUiLCAibWFkYW1lIGN1cmllIiwgIm1tZSBjdXJpZSIsICJtYXJpZSBza2xvZG93c2thIGN1cmllIiwgIm1hcmlhIHNrbG9kb3dza2EiLCAibWFyaWEgc2tsb2Rvd3NrYSBjdXJpZSIsICJtYXJpZSBza2xvZG93c2thIl0sICJjbHVlIjogIlN0dWRpZWQgY2FyIG1lY2hhbmljcyBzbyBzaGUgY291bGQgYnVpbGQgbW9iaWxlIFgtcmF5IHVuaXRzIGZvciBiYXR0bGVmaWVsZCBob3NwaXRhbHMuIiwgImZhY3QiOiAiSGVyIGxhYm9yYXRvcnkgbm90ZWJvb2tzIGFyZSBzbyBjb250YW1pbmF0ZWQgd2l0aCByYWRpdW0gdGhhdCB0aGV5IGFyZSBleHBlY3RlZCB0byBzdGF5IHJhZGlvYWN0aXZlIGZvciB3ZWxsIG92ZXIgYSB0aG91c2FuZCB5ZWFycy4iLCAiY3JlZGl0IjogIkhlbnJpIE1hbnVlbCwgYy4gMTkyMC4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpNYXJpZV9DdXJpZV9jMTkyMC5qcGcifQ=="}, {"id": "q05", "img": "img/q05.b64", "s": "eyJhbnN3ZXIiOiAiRnJlZGVyaWNrIERvdWdsYXNzIiwgImFsaWFzZXMiOiBbImZyZWRlcmljayBkb3VnbGFzcyIsICJkb3VnbGFzcyIsICJmcmVkZXJpY2sgZG91Z2xhcyIsICJmcmVkIGRvdWdsYXNzIiwgImZyZWRlcmljayBiYWlsZXkiXSwgImNsdWUiOiAiVGhlIG1vc3QgcGhvdG9ncmFwaGVkIEFtZXJpY2FuIG9mIGhpcyBjZW50dXJ5LCBoZSBtYWRlIGEgcG9pbnQgb2YgbmV2ZXIgc21pbGluZyBmb3IgdGhlIGNhbWVyYS4iLCAiZmFjdCI6ICJXaXRob3V0IGhpcyBrbm93bGVkZ2Ugb3IgY29uc2VudCwgaGUgd2FzIG5vbWluYXRlZCBmb3IgVS5TLiB2aWNlIHByZXNpZGVudCBhcyBWaWN0b3JpYSBXb29kaHVsbCdzIHJ1bm5pbmcgbWF0ZSBvbiB0aGUgRXF1YWwgUmlnaHRzIFBhcnR5IHRpY2tldC4iLCAiY3JlZGl0IjogIkdlb3JnZSBLZW5kYWxsIFdhcnJlbiwgYy4gMTg3OS4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpGcmVkZXJpY2tfRG91Z2xhc3NfKGNpcmNhXzE4NzkpLmpwZyJ9"}, {"id": "q06", "img": "img/q06.b64", "s": "eyJhbnN3ZXIiOiAiQ2hhcmxlcyBEYXJ3aW4iLCAiYWxpYXNlcyI6IFsiY2hhcmxlcyBkYXJ3aW4iLCAiZGFyd2luIiwgImNoYXJsZXMgcm9iZXJ0IGRhcndpbiIsICJjaGFybGVzIHIgZGFyd2luIl0sICJjbHVlIjogIkluIGNvbGxlZ2UgaGUgam9pbmVkIGEgZGluaW5nIGNsdWIgZGV2b3RlZCB0byBlYXRpbmcgJ2JpcmRzIGFuZCBiZWFzdHMnIHVua25vd24gdG8gdGhlIGh1bWFuIHBhbGF0ZS4iLCAiZmFjdCI6ICJIaXMgZmluYWwgYm9vayB3YXMgYWJvdXQgZWFydGh3b3JtcyBhbmQgaG93IHRoZXkgdHVybiBzb2lsIGludG8gZmVydGlsZSBtb3VsZC4iLCAiY3JlZGl0IjogIkp1bGlhIE1hcmdhcmV0IENhbWVyb24sIDE4NjkuIFB1YmxpYyBkb21haW4gKFBELW9sZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpDaGFybGVzX0Rhcndpbl8wMS5qcGcifQ=="}];
 var N=4, LINK="https://workwithadrian.github.io/flip-fifteen/";
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -127,7 +138,7 @@ function dec(s){var b=atob(s);try{return JSON.parse(decodeURIComponent(escape(b)
 function pad(n){return (n<10?"0":"")+n;}
 function localKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function pickPuzzle(key){
-  var list=PUZZLES.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  var list=PUZZLES.filter(function(p){return !!p.date;}).sort(function(a,b){return a.date<b.date?-1:1;});
   var best=null;
   for(var i=0;i<list.length;i++){if(list[i].date<=key)best=list[i];}
   if(!best)best=list[0];
@@ -142,16 +153,23 @@ function homeCount(b){var n=0;for(var i=0;i<16;i++)if(b[i]!==0&&b[i]===i+1)n++;r
 // revealed = longest run 1..k all in their home squares; anything home out of order stays a plain number
 function revealedCount(b){var k=0;while(k<15&&b[k]===k+1)k++;return k;}
 function revealedMask(b){var k=revealedCount(b),m=[];for(var i=0;i<16;i++)m.push(i<k);return m;}
-function scramble(seedStr,steps){
-  var rnd=mulberry(hashStr("flip15|"+seedStr));
-  for(var attempt=0;attempt<50;attempt++){
-    var b=solved(),blank=15,prev=-1;
-    for(var s=0;s<steps;s++){
+function manhattan(b){var m=0;for(var i=0;i<16;i++){var v=b[i];if(v){var h=v-1;m+=Math.abs(Math.floor(h/N)-Math.floor(i/N))+Math.abs(h%N-i%N);}}return m;}
+// random legal moves from solved (always solvable); stop once the board is moderately scrambled
+// (total tile distance MIN_D..MAX_D, aiming for ~60-100 moves for a person); tiles 1 and 2 never start home
+var MIN_D=16,MAX_D=20;
+function scramble(seedStr,maxSteps){
+  var rnd=mulberry(hashStr("flip15|"+seedStr)),b;
+  maxSteps=maxSteps||200;
+  for(var attempt=0;attempt<200;attempt++){
+    b=solved();var blank=15,prev=-1;
+    for(var s=0;s<maxSteps;s++){
       var opts=neighbors(blank).filter(function(o){return o!==prev;});
       var pick=opts[Math.floor(rnd()*opts.length)];
       b[blank]=b[pick];b[pick]=0;prev=blank;blank=pick;
+      var d=manhattan(b);
+      if(s>=20&&d>=MIN_D&&d<=MAX_D&&b[0]!==1&&b[1]!==2)return b;
+      if(d>MAX_D+4)break;
     }
-    if(b[0]!==1&&homeCount(b)===0)return b;
   }
   return b;
 }
@@ -191,8 +209,8 @@ function totalScore(st){
 var el=function(id){return document.getElementById(id);};
 var boardEl=el("board"),tiles={},cur,secret,st,dateKey,storeKey;
 
-function newState(){return {board:scramble(cur.date,160),moves:0,wrong:[],hint:false,done:false,gaveUp:false,revealedAtGuess:0,movesAtGuess:0,homeAtGuess:[]};}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(st));}catch(e){}}
+function newState(){return {board:scramble(practice?("practice|"+Math.random()):cur.date),moves:0,wrong:[],hint:false,done:false,gaveUp:false,revealedAtGuess:0,movesAtGuess:0,homeAtGuess:[]};}
+function save(){if(practice||!storeKey)return;try{localStorage.setItem(storeKey,JSON.stringify(st));}catch(e){}}
 function load(){try{var s=JSON.parse(localStorage.getItem(storeKey)||"null");if(s&&s.board&&s.board.length===16)return s;}catch(e){}return null;}
 
 function buildTiles(){
@@ -290,7 +308,7 @@ el("guessBtn").addEventListener("click",function(){var r=doGuess(el("guessIn").v
 el("guessIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();el("guessBtn").click();}});
 el("hintBtn").addEventListener("click",function(){if(st.done)return;st.hint=true;save();render();});
 el("giveBtn").addEventListener("click",function(){
-  if(st.done)return;if(!window.__ffNoConfirm&&!confirm("Give up and see who it is? Your score will be 0."))return;
+  if(st.done)return;if(!window.__ffNoConfirm&&!confirm(practice?"Give up and see who it is?":"Give up and see who it is? Your score will be 0."))return;
   st.gaveUp=true;st.revealedAtGuess=revealedCount(st.board);st.movesAtGuess=st.moves;st.homeAtGuess=revealedMask(st.board);st.done=true;save();render();
 });
 
@@ -306,7 +324,7 @@ function shareText(){
     else grid+=st.homeAtGuess[i]?"🟨":(((r+c)%2===0)?"🟥":"⬜");
     if(c===N-1&&i<15)grid+="\n";
   }
-  var head="Flip Fifteen 🧩 "+shortDate(cur.date);
+  var head="Flip Fifteen 🧩 "+(practice?"Practice":shortDate(cur.date));
   var line=st.gaveUp?"🏳️ Gave up after "+st.movesAtGuess+" moves":("Guessed it with "+st.revealedAtGuess+"/15 tiles flipped"+(st.wrong.length?" · "+"❌".repeat(st.wrong.length)+"✅":" · ✅ first try"));
   var sc=st.gaveUp?"":"Score "+totalScore(st)+" · "+st.movesAtGuess+" moves"+"\n";
   var cl=st.hint?"🔎 Used the obscure clue\n":"";
@@ -328,6 +346,7 @@ function showWin(){
   el("shareText").textContent=shareText();
   var wc=el("winCredit");wc.textContent="Photo: "+secret.credit+" ";var a=document.createElement("a");a.href=secret.source;a.target="_blank";a.rel="noopener";a.textContent="Source";wc.appendChild(a);
 }
+el("nextBtn").addEventListener("click",function(){startPractice();});
 el("shareBtn").addEventListener("click",function(){
   var t=shareText(),fb=el("shareFb");
   if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
@@ -335,15 +354,31 @@ el("shareBtn").addEventListener("click",function(){
   else fb.textContent="Select the text above to copy it.";
 });
 
-var fakeNow=null,pinned=false;
+var fakeNow=null,pinned=false,practice=/(^|[?&])practice(=|&|$)/.test(location.search.slice(1)),lastPracticeKey="flip15:practiceLast";
 function now(){return fakeNow?new Date(fakeNow):new Date();}
 function tick(){
   var n=now(),next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0,0),ms=next-n;
   var s=Math.max(0,Math.floor(ms/1000));
   el("countdown").textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
-  if(localKey(n)!==dateKey&&!fakeNow&&!pinned)start(localKey(n));
+  if(localKey(n)!==dateKey&&!fakeNow&&!pinned&&!practice)start(localKey(n));
+}
+function startPractice(){
+  practice=true;pinned=true;document.body.classList.add("practice");
+  var daily=pickPuzzle(localKey(now())),last=null;
+  try{last=localStorage.getItem(lastPracticeKey);}catch(e){}
+  var pool=PUZZLES.filter(function(p){return p.id!==daily.id&&p.id!==last;});
+  if(!pool.length)pool=PUZZLES.filter(function(p){return p.id!==last;});
+  cur=pool[Math.floor(Math.random()*pool.length)];secret=dec(cur.s);storeKey=null;
+  try{localStorage.setItem(lastPracticeKey,cur.id);}catch(e){}
+  st=newState();
+  el("dateLabel").textContent="";el("fallback").style.display="none";
+  document.title="Flip Fifteen · Practice · Flippin' Mind";
+  el("fb").textContent="";el("shareFb").textContent="";el("guessIn").value="";
+  buildTiles();render();window.scrollTo(0,0);
 }
 function start(key){
+  if(practice){startPractice();return;}
+  document.body.classList.remove("practice");
   dateKey=key;cur=pickPuzzle(key);secret=dec(cur.s);
   storeKey="flip15v2:"+cur.date;
   st=load()||newState();
@@ -360,15 +395,15 @@ window.__ff={
   board:function(){return st.board.slice();},
   state:function(){return JSON.parse(JSON.stringify(st));},
   puzzleDate:function(){return cur.date;},
-  setDate:function(k,keep){pinned=true;if(!keep)try{localStorage.removeItem("flip15v2:"+pickPuzzle(k).date);}catch(e){}start(k);},
+  setDate:function(k,keep){practice=false;pinned=true;if(!keep)try{localStorage.removeItem("flip15v2:"+pickPuzzle(k).date);}catch(e){}start(k);},
   setNow:function(iso){fakeNow=iso;pinned=false;tick();if(iso)start(localKey(now()));},
   setBoard:function(b){st.board=b.slice();st.done=false;save();render();},
   reset:function(){try{localStorage.removeItem(storeKey);}catch(e){}st=newState();save();render();},
   tryMove:tryMove,moveDir:moveDir,guess:doGuess,score:function(){return totalScore(st);},
   guessPoints:guessPoints,moveBonus:moveBonus,matches:function(g){return matches(g,secret.aliases);},
   isSolvable:isSolvable,scramble:scramble,homeCount:homeCount,revealedCount:revealedCount,shareText:shareText,
-  dates:function(){return PUZZLES.map(function(p){return p.date;});},
-  answer:function(){return secret.answer;},imgUrl:function(){return imgUrl;}
+  dates:function(){return PUZZLES.filter(function(p){return p.date;}).map(function(p){return p.date;});},
+  answer:function(){return secret.answer;},puzzleId:function(){return cur.id;},isPractice:function(){return practice;},startPractice:startPractice,manhattan:manhattan,ids:function(){return PUZZLES.map(function(p){return p.id;});},secret:function(){return secret;},imgUrl:function(){return imgUrl;}
 };
 })();
 </script>
