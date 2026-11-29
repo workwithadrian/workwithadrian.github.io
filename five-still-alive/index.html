@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Five That Are Still Alive — Flippin' Mind</title>
+<meta name="description" content="Can you sort 5 music legends oldest to youngest? You get 3 rounds. A Flippin' Mind game by Adrian Loepp.">
+<meta property="og:title" content="Five That Are Still Alive">
+<meta property="og:description" content="Can you sort 5 music legends oldest to youngest? You get 3 rounds. Most people can't nail it on the first try.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://workwithadrian.github.io/five-still-alive/">
+<meta property="og:image" content="https://workwithadrian.github.io/five-still-alive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Five That Are Still Alive">
+<meta name="twitter:description" content="Can you sort 5 music legends oldest to youngest? You get 3 rounds. Most people can't nail it on the first try.">
+<meta name="twitter:image" content="https://workwithadrian.github.io/five-still-alive/og.png">
+<link rel="canonical" href="https://workwithadrian.github.io/five-still-alive/">
+<meta name="theme-color" content="#12142b">
+<style>
+:root{--bg:#12142b;--card:#1c1f42;--card2:#262a58;--ink:#f6f6ff;--mut:#a9acd6;--gold:#ffc83d;--pink:#ff4f8b;--green:#2fd27a;--red:#ff5a5f;--H:58px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#3a2a78 0%,transparent 60%),var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+.brand{display:flex;align-items:center;justify-content:space-between;font-weight:800;letter-spacing:.3px}
+.brand .logo{font-size:15px;color:var(--gold)}
+.brand .logo b{color:var(--ink)}
+.brand a{color:var(--mut);font-size:12px;text-decoration:none}
+h1{font-size:28px;line-height:1.05;margin:14px 0 6px;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px;line-height:1.35}
+.top{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.top .mt{font-weight:800;font-size:18px;line-height:1.2}
+.hint{font-size:13px;color:var(--mut);margin:6px 2px 10px;line-height:1.35}
+.stkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid #343a7a;border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.stks{display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#3a3f78;box-shadow:inset 0 0 0 2px #3a3f78}
+.dot.on{background:var(--gold);box-shadow:none}
+.dot.miss{background:var(--red);box-shadow:none}
+.dot.win{background:var(--green);box-shadow:none}
+.stkl{font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.4px;white-space:nowrap}
+.edge{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--gold);margin:6px 4px}
+#list{position:relative;touch-action:pan-y}
+.row{position:absolute;left:0;right:0;height:calc(var(--H) - 6px);display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #343a7a;border-radius:14px;padding:0 0 0 10px;transition:transform .18s ease,box-shadow .15s,border-color .15s,background .15s;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
+.row:focus-visible{border-color:var(--gold)}
+.row.sel{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 3px rgba(255,200,61,.25)}
+.row.drag{transition:box-shadow .15s,background .15s,border-color .15s;z-index:5;box-shadow:0 12px 28px rgba(0,0,0,.55);border-color:var(--pink);background:var(--card2)}
+.row.ok{background:#163528;border-color:var(--green)}
+.row.ok .rk{background:var(--green);color:#0d0f22}
+.row.ok.sel{box-shadow:0 0 0 3px rgba(47,210,122,.25)}
+.row.bad{background:#3a1a22;border-color:var(--red)}
+.row.bad .rk{background:var(--red);color:#fff}
+.row.locked{cursor:default}
+.row.locked .grip{color:var(--green);cursor:default;font-size:18px}
+.rk{flex:0 0 26px;height:26px;border-radius:50%;background:#0d0f22;color:var(--gold);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:16.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.grip{flex:0 0 54px;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:900;font-size:18px;color:#1b1030;background:linear-gradient(90deg,var(--gold),#ff9d42);cursor:pointer;margin-top:12px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.sec2{background:var(--card);color:var(--ink);border:1px solid #343a7a;font-size:15px;padding:12px;font-weight:800}
+.btn.fb{background:#1877f2;color:#fff;font-size:15px;padding:12px}
+.btn.pink{background:linear-gradient(90deg,var(--pink),#ff8a5b);color:#fff}
+.guesses{text-align:center;margin:8px 0 10px}
+.guesses .gl{font-size:22px;letter-spacing:2px;line-height:1.35;word-break:break-all}
+.hero{text-align:center;padding:10px 0 4px}
+.score{font-size:64px;font-weight:900;line-height:1}
+.score small{font-size:30px;color:var(--mut)}
+.title{font-size:22px;font-weight:900;margin:6px 0 2px;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.roast{color:var(--mut);font-size:14px;margin:0 8px}
+.grid{font-size:26px;letter-spacing:2px;margin:12px 0 2px;line-height:1.25;word-break:break-all}
+.cta{text-align:center;font-weight:800;margin:10px 0 0;font-size:16px}
+.rev{margin-top:18px}
+.rev h3{margin:0 0 8px;font-size:14px;letter-spacing:1.4px;color:var(--mut)}
+.rv{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:9px 10px;margin-bottom:6px;border-left:6px solid var(--green)}
+.rv.r{border-left-color:var(--red)}
+.rv .rk{flex-basis:26px}
+.rv .nm b{font-size:15.5px}
+.rv .ag{margin-left:auto;text-align:right;white-space:nowrap}
+.rv .ag b{font-size:20px;color:var(--gold);display:block;line-height:1}
+.rv .ag span{font-size:11px;color:var(--mut)}
+.tie{display:inline-block;font-size:10px;font-weight:800;color:#1b1030;background:var(--gold);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.legend{font-size:12px;color:var(--mut);margin:6px 2px 10px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.5}
+.foot a{color:var(--gold);text-decoration:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:#fff;color:#1b1030;font-weight:800;padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:90;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+[hidden]{display:none!important}
+textarea.hid{position:fixed;opacity:0;pointer-events:none;top:0}
+
+/* ===== Celebration overlay ===== */
+#celeb{position:fixed;inset:0;z-index:200;background:rgba(8,8,20,.82);display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#celeb[hidden]{display:none!important}
+#celebFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;z-index:1}
+.marquee{position:absolute;inset:0;z-index:2;pointer-events:none}
+.marquee .bulb{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffc83d;box-shadow:0 0 8px #ffc83d;animation:bulb 0.4s linear infinite}
+#celeb.lose .marquee .bulb{background:#8aa0d8;box-shadow:0 0 8px #8aa0d8;animation-duration:1.2s}
+@keyframes bulb{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.celeb-card{position:relative;z-index:5;width:min(440px,100%);text-align:center;padding:22px 18px 18px;border-radius:24px;background:linear-gradient(180deg,#2a1f58 0%,#16132e 100%);border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(255,200,61,.15),0 20px 60px rgba(0,0,0,.55);overflow:hidden}
+#celeb.lose .celeb-card{border-color:#8aa0d8;box-shadow:0 0 0 6px rgba(138,160,216,.15),0 20px 60px rgba(0,0,0,.55);background:linear-gradient(180deg,#1e2748 0%,#141624 100%)}
+.celeb-glow{position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,200,61,.35),transparent 55%);animation:pulse 1.1s ease-in-out infinite;pointer-events:none;z-index:0}
+#celeb.lose .celeb-glow{background:radial-gradient(circle,rgba(138,160,216,.25),transparent 55%);animation-duration:2s}
+@keyframes pulse{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+.celeb-inner{position:relative;z-index:1}
+.celeb-head{font-size:clamp(26px,7vw,40px);font-weight:900;line-height:1.05;margin:0 0 8px;letter-spacing:.4px;color:#ffe9a3;text-shadow:0 0 18px rgba(255,200,61,.85),0 2px 0 #9a6b00;animation:popin .55s cubic-bezier(.2,1.4,.4,1) both,goldpulse 1s ease-in-out infinite .55s}
+#celeb.lose .celeb-head{color:#e8eeff;text-shadow:0 0 14px rgba(160,180,255,.5);animation:popin .55s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes goldpulse{0%,100%{text-shadow:0 0 12px rgba(255,200,61,.55)}50%{text-shadow:0 0 28px rgba(255,200,61,1),0 0 42px rgba(255,80,139,.45)}}
+@keyframes popin{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.celeb-rank{font-size:22px;font-weight:900;margin:6px 0 2px;color:var(--gold)}
+#celeb.lose .celeb-rank{color:#c9d4ff}
+.celeb-score{font-size:28px;font-weight:900;margin:0 0 8px}
+.celeb-grid{font-size:24px;letter-spacing:2px;margin:6px 0 12px;line-height:1.35;white-space:pre-line;word-break:normal}
+.reels{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}
+.reel{width:58px;height:70px;border-radius:12px;background:#0d0f22;border:2px solid var(--gold);overflow:hidden;box-shadow:inset 0 0 12px rgba(255,200,61,.25),0 0 12px rgba(255,200,61,.35);position:relative}
+.reel-track{display:flex;flex-direction:column;align-items:center;animation:spinreel .9s cubic-bezier(.2,.8,.2,1) both;font-size:36px;line-height:70px}
+.reel:nth-child(2) .reel-track{animation-duration:1.15s}
+.reel:nth-child(3) .reel-track{animation-duration:1.35s}
+@keyframes spinreel{0%{transform:translateY(0)}80%{transform:translateY(-560px)}100%{transform:translateY(-630px)}}
+.mute{position:absolute;top:12px;right:12px;z-index:6;width:44px;height:44px;border:0;border-radius:50%;background:rgba(20,20,40,.75);color:#fff;font-size:22px;cursor:pointer;border:1px solid #343a7a}
+.mute:active{transform:scale(.95)}
+#celeb .btn{margin-top:8px}
+.credit{text-align:center;color:var(--mut);font-size:12.5px;margin:8px 0 0;font-weight:700;line-height:1.4}
+.credit a{color:var(--gold);text-decoration:none}
+.btn.follow{background:#1877f2;color:#fff;font-size:16px;padding:13px;display:block;text-align:center;text-decoration:none}
+.btn.fb{background:#1877f2;color:#fff;font-size:14px;padding:10px;font-weight:800;display:block;text-align:center;text-decoration:none}
+a.btn{box-sizing:border-box}
+@media (prefers-reduced-motion: reduce){
+  .marquee .bulb,.celeb-glow,.celeb-head,.reel-track{animation:none!important}
+  .celeb-head{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .reel-track{transform:translateY(-630px)}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">🧠 Flippin'<b> Mind</b></div><a href="https://flippinmind.com" target="_blank" rel="noopener">flippinmind.com</a></div>
+  <p class="credit">Made by Adrian Loepp · Flippin' Mind</p>
+
+  <section id="game">
+    <h1>Five That Are <span>Still Alive</span></h1>
+    <p class="sub">Put 5 living music legends in order, <b>oldest to youngest</b>. You get <b>3 rounds</b>. Greens lock, reds move. Same age? Birthdays decide.</p>
+    <div class="stkbar"><div class="stkl" id="stkl"></div><div class="stks" id="stks"></div></div>
+    <div class="hint" id="hint"></div>
+    <div class="guesses" id="guesses" hidden></div>
+    <div class="edge"><span>▲ OLDEST</span><span id="cnt">5 legends</span></div>
+    <div id="list"></div>
+    <div class="edge"><span>▼ YOUNGEST</span><span></span></div>
+    <button class="btn" id="lock">Lock it in 🔒</button>
+    <a class="btn follow" id="gameFollow" href="https://www.facebook.com/adrian.loepp" target="_blank" rel="noopener">Follow me on Facebook</a>
+  </section>
+
+  <section id="result" hidden>
+    <div class="top"><div class="mt">Five That Are Still Alive</div></div>
+    <div class="hero">
+      <div class="score" id="rs"></div>
+      <div class="title" id="rt"></div>
+      <p class="roast" id="rr"></p>
+      <div class="grid" id="rg"></div>
+      <p class="cta" id="rc"></p>
+    </div>
+    <button class="btn" id="next">▶️ Play next five</button>
+    <button class="btn sec2" id="share">📤 Share my score</button>
+    <button class="btn sec2" id="copy">📋 Copy result</button>
+    <button class="btn pink" id="tag">👯 Tag a friend who'd fail this</button>
+    <a class="btn follow" id="resultFollow" href="https://www.facebook.com/adrian.loepp" target="_blank" rel="noopener">Follow me on Facebook</a>
+    <button type="button" class="btn fb" id="fb">Share on Facebook</button>
+    <div class="rev">
+      <h3>THE CORRECT ORDER</h3>
+      <div class="legend">🟩 right spot · 🟥 wrong spot · ages revealed after you finish</div>
+      <div id="revlist"></div>
+    </div>
+    <div class="foot">Made by Adrian Loepp · Flippin' Mind<br>Ages as of Nov 26, 2026 · Ties settled by exact birthday<br>More games at <a href="https://flippinmind.com" target="_blank" rel="noopener">Flippin' Mind</a></div>
+  </section>
+</div>
+<div id="celeb" hidden>
+  <div class="marquee" id="marquee" aria-hidden="true"></div>
+  <canvas id="celebFx"></canvas>
+  <button type="button" class="mute" id="mute" aria-label="Mute">🔊</button>
+  <div class="celeb-card">
+    <div class="celeb-glow"></div>
+    <div class="celeb-inner">
+      <h2 class="celeb-head" id="celebHead"></h2>
+      <div class="celeb-rank" id="celebRank"></div>
+      <div class="celeb-score" id="celebScore"></div>
+      <div class="reels" id="reels" hidden>
+        <div class="reel"><div class="reel-track" id="reel0"></div></div>
+        <div class="reel"><div class="reel-track" id="reel1"></div></div>
+        <div class="reel"><div class="reel-track" id="reel2"></div></div>
+      </div>
+      <div class="celeb-grid" id="celebGrid"></div>
+      <button type="button" class="btn" id="celebNext">▶️ Play next five</button>
+      <button type="button" class="btn sec2" id="celebShare">📤 Share my win</button>
+      <button type="button" class="btn sec2" id="celebAnswers">See the answers</button>
+      <a class="btn follow" id="celebFollow" href="https://www.facebook.com/adrian.loepp" target="_blank" rel="noopener">Follow me on Facebook</a>
+      <button type="button" class="btn fb" id="celebFb">Share on Facebook</button>
+      <p class="credit">Made by Adrian Loepp · Flippin' Mind</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<textarea class="hid" id="ta" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+(function(){
+"use strict";
+/* ===== CONFIG ===== */
+// Link used in share text when the page is opened from file:// (swap for the real hosted URL once published).
+var FALLBACK_URL="https://workwithadrian.github.io/five-still-alive/";
+var REF={y:2026,m:11,d:26}; // ages are computed as of this date
+var MAX_TRIES=3;
+var SET_SIZE=5;
+/* ===== DATA (birth dates verified against Wikipedia infoboxes; all artists confirmed living) ===== */
+var DATA={"legends":[["Willie Nelson","1933-04-29","Country outlaw"],["Grace Slick","1939-10-30","Jefferson Airplane"],["Smokey Robinson","1940-02-19","The Miracles"],["Ringo Starr","1940-07-07","The Beatles"],["Neil Diamond","1941-01-24","Sweet Caroline"],["Bob Dylan","1941-05-24","Like a Rolling Stone"],["Paul Simon","1941-10-13","Simon & Garfunkel"],["Paul McCartney","1942-06-18","The Beatles"],["Carole King","1942-02-09","Tapestry"],["Barry Manilow","1943-06-17","Mandy"],["Carly Simon","1943-06-25","You're So Vain"],["Mick Jagger","1943-07-26","The Rolling Stones"],["Roger Waters","1943-09-06","Pink Floyd"],["Steve Miller","1943-10-05","The Joker"],["Joni Mitchell","1943-11-07","Big Yellow Taxi"],["Diana Ross","1944-03-26","The Supremes"],["Boz Scaggs","1944-06-08","Lowdown"],["Ray Davies","1944-06-21","The Kinks"],["Peter Cetera","1944-09-13","Chicago"],["Keith Richards","1943-12-18","The Rolling Stones"],["Rod Stewart","1945-01-10","Maggie May"],["Eric Clapton","1945-03-30","Layla"],["Bob Seger","1945-05-06","Old Time Rock & Roll"],["Pete Townshend","1945-05-19","The Who"],["John Fogerty","1945-05-28","Creedence Clearwater Revival"],["Debbie Harry","1945-07-01","Blondie"],["Linda Ronstadt","1946-07-15","Blue Bayou"],["Barry Gibb","1946-09-01","Bee Gees"],["Cher","1946-05-20","Believe"],["David Gilmour","1946-03-06","Pink Floyd"],["Elton John","1947-03-25","Rocket Man"],["Don Henley","1947-07-22","Eagles"],["Carlos Santana","1947-07-20","Smooth"],["Joe Walsh","1947-11-20","Eagles"],["Alice Cooper","1948-02-04","School's Out"],["Steve Winwood","1948-05-12","Traffic"],["Stevie Nicks","1948-05-26","Fleetwood Mac"],["Robert Plant","1948-08-20","Led Zeppelin"],["James Taylor","1948-03-12","Fire and Rain"],["Alan Parsons","1948-12-20","Alan Parsons Project"],["Billy Joel","1949-05-09","Piano Man"],["Lionel Richie","1949-06-20","Hello"],["Bruce Springsteen","1949-09-23","The Boss"],["Peter Gabriel","1950-02-13","Sledgehammer"],["Roger Hodgson","1950-03-21","Supertramp"],["Peter Frampton","1950-04-22","Frampton Comes Alive"],["Billy Squier","1950-05-12","The Stroke"],["Stevie Wonder","1950-05-13","Superstition"]],"decades":{"1960s":[["Bono","1960-05-10","U2"],["Jon Bon Jovi","1962-03-02","Livin' on a Prayer"],["Axl Rose","1962-02-06","Guns N' Roses"],["Garth Brooks","1962-02-07","Friends in Low Places"],["Eddie Vedder","1964-12-23","Pearl Jam"],["Lenny Kravitz","1964-05-26","Are You Gonna Go My Way"],["Shania Twain","1965-08-28","Man! I Feel Like a Woman!"],["Slash","1965-07-23","Guns N' Roses"],["Trent Reznor","1965-05-17","Nine Inch Nails"],["Janet Jackson","1966-05-16","Rhythm Nation"],["Tim McGraw","1967-05-01","Live Like You Were Dying"],["Celine Dion","1968-03-30","My Heart Will Go On"],["Will Smith","1968-09-25","Men in Black"],["Dave Grohl","1969-01-14","Foo Fighters"],["Jay-Z","1969-12-04","Empire State of Mind"],["Gwen Stefani","1969-10-03","Hollaback Girl"],["Jennifer Lopez","1969-07-24","Jenny from the Block"]],"1970s":[["Eminem","1972-10-17","Lose Yourself"],["Snoop Dogg","1971-10-20","Drop It Like It's Hot"],["Ricky Martin","1971-12-24","Livin' la Vida Loca"],["Pink","1979-09-08","So What"],["Shakira","1977-02-02","Hips Don't Lie"],["Chris Martin","1977-03-02","Coldplay"],["Alanis Morissette","1974-06-01","Ironic"],["Usher","1978-10-14","Yeah!"],["Pharrell Williams","1973-04-05","Happy"],["Brad Paisley","1972-10-28","Mud on the Tires"],["Mary J. Blige","1971-01-11","Family Affair"],["Nelly","1974-11-02","Hot in Herre"],["Lauryn Hill","1975-05-26","Doo Wop (That Thing)"],["Jewel","1974-05-23","You Were Meant for Me"],["Kanye West","1977-06-08","Gold Digger"]],"1980s":[["Beyoncé","1981-09-04","Single Ladies"],["Britney Spears","1981-12-02","...Baby One More Time"],["Taylor Swift","1989-12-13","Shake It Off"],["Rihanna","1988-02-20","Umbrella"],["Adele","1988-05-05","Rolling in the Deep"],["Bruno Mars","1985-10-08","Uptown Funk"],["Katy Perry","1984-10-25","Firework"],["Lady Gaga","1986-03-28","Poker Face"],["Justin Timberlake","1981-01-31","Cry Me a River"],["Kelly Clarkson","1982-04-24","Since U Been Gone"],["Drake","1986-10-24","Hotline Bling"],["Nicki Minaj","1982-12-08","Super Bass"],["Carrie Underwood","1983-03-10","Before He Cheats"],["Chris Brown","1989-05-05","Forever"],["Kesha","1987-03-01","TiK ToK"]],"1990s":[["Ariana Grande","1993-06-26","7 rings"],["Justin Bieber","1994-03-01","Sorry"],["Harry Styles","1994-02-01","As It Was"],["Ed Sheeran","1991-02-17","Shape of You"],["Selena Gomez","1992-07-22","Lose You to Love Me"],["Miley Cyrus","1992-11-23","Flowers"],["Demi Lovato","1992-08-20","Heart Attack"],["Shawn Mendes","1998-08-08","Stitches"],["Dua Lipa","1995-08-22","Levitating"],["Post Malone","1995-07-04","Circles"],["Bad Bunny","1994-03-10","Tití Me Preguntó"],["Sabrina Carpenter","1999-05-11","Espresso"],["Doja Cat","1995-10-21","Say So"],["The Weeknd","1990-02-16","Blinding Lights"],["Cardi B","1992-10-11","WAP"],["Travis Scott","1991-04-30","SICKO MODE"],["Megan Thee Stallion","1995-02-15","Savage"],["Lorde","1996-11-07","Royals"],["Chappell Roan","1998-02-19","Pink Pony Club"],["Zach Bryan","1996-04-02","Something in the Orange"],["Camila Cabello","1997-03-03","Havana"],["Lil Nas X","1999-04-09","Old Town Road"]],"2000s":[["Ice Spice","2000-01-01","Munch"],["Billie Eilish","2001-12-18","bad guy"],["Olivia Rodrigo","2003-02-20","drivers license"],["Tate McRae","2003-07-01","greedy"],["Benson Boone","2002-06-25","Beautiful Things"],["Tyla","2002-01-30","Water"],["Lil Tecca","2002-08-26","Ransom"],["Ayra Starr","2002-06-14","Rush"],["Willow Smith","2000-10-31","Whip My Hair"],["JoJo Siwa","2003-05-19","Boomerang"],["Lil Pump","2000-08-17","Gucci Gang"]]}};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function parse(s){var p=s.split("-");return{y:+p[0],m:+p[1],d:+p[2]};}
+function ageOf(s){var b=parse(s),a=REF.y-b.y;if(b.m>REF.m||(b.m===REF.m&&b.d>REF.d))a--;return a;}
+function fmt(s){var b=parse(s);return MON[b.m-1]+" "+b.d+", "+b.y;}
+function mk(arr,pre){return arr.map(function(a,i){return{id:pre+i,name:a[0],born:a[1],tag:a[2],age:ageOf(a[1])};});}
+var LEG=mk(DATA.legends,"L");
+var DEC={};Object.keys(DATA.decades).forEach(function(k){DEC[k]=mk(DATA.decades[k],"D"+k);});
+var POOL=LEG.concat(DEC["1960s"],DEC["1970s"],DEC["1980s"],DEC["1990s"],DEC["2000s"]);
+function byBorn(a,b){return a.born<b.born?-1:a.born>b.born?1:0;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+
+var $=function(id){return document.getElementById(id);};
+var H=58;
+var order=[],els={},sel=-1,drag=null,lastDragAt=0,lastShare="",lastChallenge="";
+var tries=0,attemptMarks=[],locked={},correctPos={},won=false,over=false;
+var usedIds={},lastIds=[];
+
+function toast(msg){var t=$("toast");t.textContent=msg;t.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast";},2200);}
+function clearFX(){document.querySelectorAll(".conf").forEach(function(s){s.remove();});var t=$("toast");t.className="toast";clearTimeout(toast.h);hideCeleb();}
+
+/* ===== AUDIO ===== */
+var reduceMotion=false;
+try{reduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+var SFX={
+  ctx:null,muted:false,master:null,
+  init:function(){
+    if(this.ctx)return this.ctx;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return null;
+      this.ctx=new AC();
+      this.master=this.ctx.createGain();
+      this.master.gain.value=0.7;
+      this.master.connect(this.ctx.destination);
+    }catch(e){this.ctx=null;}
+    return this.ctx;
+  },
+  unlock:function(){
+    this.init();
+    if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(function(){});
+  },
+  setMuted:function(m){
+    this.muted=!!m;
+    try{localStorage.setItem("fm_mute",this.muted?"1":"0");}catch(e){}
+    this.updateMuteUI();
+  },
+  updateMuteUI:function(){
+    var b=$("mute");if(!b)return;
+    b.textContent=this.muted?"🔇":"🔊";
+    b.setAttribute("aria-label",this.muted?"Unmute":"Mute");
+  },
+  now:function(){return this.ctx?this.ctx.currentTime:0;},
+  ok:function(){return this.ctx&&!this.muted;},
+  env:function(start,peak,att,dec){
+    var g=this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001,start);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002,peak),start+att);
+    g.gain.exponentialRampToValueAtTime(0.0001,start+att+dec);
+    g.connect(this.master);
+    return g;
+  },
+  tone:function(freq,type,start,dur,peak){
+    if(!this.ok())return;
+    var o=this.ctx.createOscillator();
+    o.type=type||"sine";
+    o.frequency.setValueAtTime(freq,start);
+    var g=this.env(start,peak||0.2,0.01,dur);
+    o.connect(g);
+    o.start(start);
+    o.stop(start+dur+0.05);
+  },
+  noise:function(start,dur,peak,freq,q){
+    if(!this.ok())return;
+    var n=this.ctx.sampleRate,len=Math.max(1,Math.floor(n*dur));
+    var buf=this.ctx.createBuffer(1,len,n),d=buf.getChannelData(0),i;
+    for(i=0;i<len;i++)d[i]=Math.random()*2-1;
+    var src=this.ctx.createBufferSource();src.buffer=buf;
+    var bp=this.ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=freq||1000;bp.Q.value=q||4;
+    var g=this.env(start,peak||0.4,0.001,dur);
+    src.connect(bp);bp.connect(g);
+    src.start(start);src.stop(start+dur+0.02);
+  },
+  ding:function(t,freq){
+    this.tone(freq,"sine",t,0.55,0.26);
+    this.tone(freq*2.01,"sine",t,0.4,0.1);
+    this.tone(freq*3.01,"triangle",t,0.18,0.05);
+  },
+  coin:function(t){
+    var f=1600+Math.random()*900;
+    this.tone(f,"square",t,0.07,0.07);
+    this.tone(f*1.5,"sine",t,0.05,0.04);
+  },
+  pop:function(){
+    if(!this.ok())return;
+    var t=this.now();
+    this.noise(t,0.06,0.5,900+Math.random()*800,2.5);
+    this.tone(280+Math.random()*80,"triangle",t,0.08,0.12);
+  },
+  fanfare:function(level){
+    if(!this.ok())return;
+    var t=this.now()+0.02;
+    var notes=level>=3?[523,659,784,1047,1319,1568]:level>=2?[523,659,784,1047]:[523,659,784];
+    var i;
+    for(i=0;i<notes.length;i++)this.ding(t+i*0.11,notes[i]);
+    this.tone(196,"sawtooth",t,0.4,0.05);
+    this.tone(262,"sawtooth",t+0.2,0.5,0.04);
+    var coins=level>=3?18:level>=2?12:7;
+    for(i=0;i<coins;i++)this.coin(t+0.35+i*0.07+Math.random()*0.03);
+  },
+  trombone:function(){
+    if(!this.ok())return;
+    var t=this.now()+0.02,pitches=[233,220,208,196],i;
+    for(i=0;i<pitches.length;i++){
+      var st=t+i*0.28;
+      var o=this.ctx.createOscillator();o.type="sawtooth";
+      o.frequency.setValueAtTime(pitches[i],st);
+      o.frequency.exponentialRampToValueAtTime(pitches[i]*0.94,st+0.22);
+      var f=this.ctx.createBiquadFilter();f.type="lowpass";
+      f.frequency.setValueAtTime(600,st);
+      f.frequency.exponentialRampToValueAtTime(350,st+0.22);
+      var g=this.env(st,0.18,0.03,0.24);
+      o.connect(f);f.connect(g);
+      o.start(st);o.stop(st+0.3);
+    }
+  }
+};
+try{SFX.muted=localStorage.getItem("fm_mute")==="1";}catch(e){}
+
+/* ===== CELEBRATION FX ===== */
+var Celeb={
+  running:false,raf:0,parts:[],balloons:[],t0:0,level:1,isWin:true,w:0,h:0,dpr:1,
+  colors:["#ffc83d","#ff4f8b","#2fd27a","#7ad7ff","#fff","#ff9d42","#c77dff"],
+  balloonColors:["#ff4f8b","#ffc83d","#2fd27a","#5b8cff","#ff6b4a","#e85dff"],
+  resize:function(){
+    var c=$("celebFx");if(!c)return;
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    this.dpr=dpr;this.w=window.innerWidth;this.h=window.innerHeight;
+    c.width=Math.floor(this.w*dpr);c.height=Math.floor(this.h*dpr);
+    c.style.width=this.w+"px";c.style.height=this.h+"px";
+    var ctx=c.getContext("2d");if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
+  },
+  burst:function(x,y,n,kind){
+    var i,p;
+    for(i=0;i<n;i++){
+      p={
+        x:x,y:y,
+        vx:(Math.random()-0.5)*14,
+        vy:-Math.random()*12-2,
+        rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.4,
+        w:kind==="coin"?8+Math.random()*5:4+Math.random()*7,
+        h:kind==="coin"?8+Math.random()*5:3+Math.random()*5,
+        color:kind==="coin"?("#ffd24a"):this.colors[i%this.colors.length],
+        kind:kind||"conf",life:1,g:0.18+Math.random()*0.08
+      };
+      this.parts.push(p);
+    }
+  },
+  spawnBalloons:function(n){
+    var i;
+    for(i=0;i<n;i++){
+      this.balloons.push({
+        x:20+Math.random()*(this.w-40),
+        y:this.h+30+Math.random()*120,
+        r:16+Math.random()*12,
+        color:this.balloonColors[i%this.balloonColors.length],
+        vy:1.1+Math.random()*0.9,
+        phase:Math.random()*6.28,
+        sway:0.6+Math.random()*0.8,
+        popped:false
+      });
+    }
+  },
+  popBalloon:function(b,silent){
+    if(!b||b.popped)return;
+    b.popped=true;
+    this.burst(b.x,b.y,14,"conf");
+    if(!silent)SFX.pop();
+  },
+  hitBalloon:function(x,y){
+    var i,b,dx,dy;
+    for(i=this.balloons.length-1;i>=0;i--){
+      b=this.balloons[i];if(b.popped)continue;
+      dx=x-b.x;dy=y-(b.y-b.r*0.1);
+      if(dx*dx+dy*dy<=(b.r+8)*(b.r+8)){this.popBalloon(b,false);return true;}
+    }
+    return false;
+  },
+  tick:function(){
+    if(!this.running)return;
+    var c=$("celebFx"),ctx=c&&c.getContext("2d");
+    if(!ctx){this.raf=requestAnimationFrame(this.tick.bind(this));return;}
+    var w=this.w,h=this.h,now=performance.now(),i,p,b;
+    ctx.clearRect(0,0,w,h);
+    /* particles */
+    for(i=this.parts.length-1;i>=0;i--){
+      p=this.parts[i];
+      p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=0.006;
+      if(p.y>h+20||p.life<=0){this.parts.splice(i,1);continue;}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      if(p.kind==="coin"){
+        ctx.beginPath();ctx.arc(0,0,p.w/2,0,6.28);ctx.fill();
+        ctx.strokeStyle="rgba(140,90,0,.6)";ctx.lineWidth=1;ctx.stroke();
+      }else{
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      }
+      ctx.restore();
+    }
+    /* balloons */
+    for(i=this.balloons.length-1;i>=0;i--){
+      b=this.balloons[i];
+      if(b.popped){this.balloons.splice(i,1);continue;}
+      if(!reduceMotion){
+        b.y-=b.vy;
+        b.x+=Math.sin((now/400)+b.phase)*b.sway;
+      }
+      if(b.y+b.r<40){this.popBalloon(b,false);this.balloons.splice(i,1);continue;}
+      ctx.save();
+      /* string */
+      ctx.beginPath();ctx.strokeStyle="rgba(255,255,255,.45)";ctx.lineWidth=1;
+      ctx.moveTo(b.x,b.y+b.r*0.9);
+      ctx.quadraticCurveTo(b.x+6,b.y+b.r+18,b.x,b.y+b.r+36);
+      ctx.stroke();
+      /* body */
+      ctx.beginPath();
+      ctx.fillStyle=b.color;
+      ctx.ellipse(b.x,b.y,b.r*0.82,b.r,0,0,6.28);
+      ctx.fill();
+      ctx.beginPath();ctx.fillStyle="rgba(255,255,255,.35)";
+      ctx.ellipse(b.x-b.r*0.28,b.y-b.r*0.25,b.r*0.22,b.r*0.32,0.5,0,6.28);
+      ctx.fill();
+      /* knot */
+      ctx.beginPath();ctx.fillStyle=b.color;
+      ctx.moveTo(b.x,b.y+b.r*0.85);
+      ctx.lineTo(b.x-5,b.y+b.r*1.15);
+      ctx.lineTo(b.x+5,b.y+b.r*1.15);
+      ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    this.raf=requestAnimationFrame(this.tick.bind(this));
+  },
+  start:function(isWin,level){
+    this.stop();
+    this.isWin=!!isWin;this.level=level||1;this.parts=[];this.balloons=[];
+    this.resize();
+    this.running=true;
+    var nConf,nCoin,nBal,i,bursts;
+    if(isWin){
+      nConf=reduceMotion?20:(level>=3?160:level>=2?110:70);
+      nCoin=reduceMotion?8:(level>=3?40:level>=2?26:16);
+      nBal=reduceMotion?3:(level>=3?12:level>=2?8:6);
+      bursts=reduceMotion?1:(level>=3?4:3);
+      for(i=0;i<bursts;i++)this.burst(this.w*(0.2+0.2*i),80+Math.random()*40,Math.floor(nConf/bursts),"conf");
+      this.burst(this.w/2,this.h*0.35,nCoin,"coin");
+      this.spawnBalloons(nBal);
+    }else{
+      if(!reduceMotion)this.spawnBalloons(3);
+    }
+    this.tick();
+  },
+  stop:function(){
+    this.running=false;
+    if(this.raf){cancelAnimationFrame(this.raf);this.raf=0;}
+    this.parts=[];this.balloons=[];
+    var c=$("celebFx"),ctx=c&&c.getContext("2d");
+    if(ctx)ctx.clearRect(0,0,this.w,this.h);
+  }
+};
+
+function buildMarquee(){
+  var m=$("marquee");if(!m)return;
+  m.innerHTML="";
+  var n=28,i,el,pos;
+  for(i=0;i<n;i++){
+    el=document.createElement("span");el.className="bulb";
+    pos=i/n;
+    if(pos<0.25){el.style.top="6px";el.style.left=(pos/0.25*100)+"%";}
+    else if(pos<0.5){el.style.right="6px";el.style.top=((pos-0.25)/0.25*100)+"%";}
+    else if(pos<0.75){el.style.bottom="6px";el.style.right=((pos-0.5)/0.25*100)+"%";}
+    else{el.style.left="6px";el.style.bottom=((pos-0.75)/0.25*100)+"%";}
+    el.style.animationDelay=((i%2)*0.2)+"s";
+    m.appendChild(el);
+  }
+}
+function fillReel(id,face){
+  var el=$(id);if(!el)return;
+  var icons=["⭐","🍒","💎","7️⃣","🎸","🎤","⭐","🍒"],i,h="";
+  for(i=0;i<9;i++)h+="<div>"+icons[i%icons.length]+"</div>";
+  h+="<div>"+face+"</div>";
+  el.innerHTML=h;
+}
+function hideCeleb(){
+  var c=$("celeb");
+  if(c){c.hidden=true;c.className="";}
+  Celeb.stop();
+}
+function openCeleb(isWin,nTries,lastCorrect,n,T,grid){
+  var box=$("celeb");if(!box)return;
+  var level=isWin?(nTries===1?3:nTries===2?2:1):0;
+  box.hidden=false;
+  box.className=isWin?"win":"lose";
+  $("celebHead").textContent=isWin?"CONGRATULATIONS! YOU NAILED IT!":"SO CLOSE!";
+  $("celebRank").textContent=T[0];
+  $("celebScore").textContent=isWin?("Solved in "+nTries+"/3"):(lastCorrect+"/"+n+" after 3 rounds");
+  $("celebGrid").textContent=grid;
+  $("celebShare").textContent=isWin?"📤 Share my win":"📤 Share my score";
+  SFX.updateMuteUI();
+  var reels=$("reels");
+  if(isWin&&!reduceMotion){
+    reels.hidden=false;
+    var face=nTries===1?"7️⃣":nTries===2?"🎸":"⭐";
+    fillReel("reel0",face);fillReel("reel1",face);fillReel("reel2",face);
+  }else{
+    reels.hidden=true;
+  }
+  buildMarquee();
+  Celeb.start(isWin,level);
+  if(isWin)SFX.fanfare(level);
+  else SFX.trombone();
+}
+
+document.addEventListener("pointerdown",function(){SFX.unlock();},true);
+window.addEventListener("resize",function(){if(Celeb.running)Celeb.resize();});
+
+
+function pickFive(){
+  var excludePrev={};
+  lastIds.forEach(function(id){excludePrev[id]=true;});
+  var fresh=POOL.filter(function(x){return !usedIds[x.id]&&!excludePrev[x.id];});
+  if(fresh.length<SET_SIZE){
+    usedIds={};
+    fresh=POOL.filter(function(x){return !excludePrev[x.id];});
+  }
+  var chosen=pick(fresh,SET_SIZE);
+  chosen.forEach(function(x){usedIds[x.id]=true;});
+  lastIds=chosen.map(function(x){return x.id;});
+  return chosen;
+}
+
+function rowMarks(){
+  return order.map(function(x,i){return correctPos[x.id]===i?"g":"r";});
+}
+function settleLocked(arr){
+  var n=arr.length,unlocked=arr.filter(function(x){return !locked[x.id];}),out=[],ui=0,i,id,found;
+  for(i=0;i<n;i++){
+    found=null;
+    for(id in locked){if(locked[id]&&correctPos[id]===i){arr.some(function(x){if(x.id===id){found=x;return true;}return false;});break;}}
+    if(found) out.push(found);
+    else out.push(unlocked[ui++]);
+  }
+  return out;
+}
+function emGrid(marks){return marks.map(function(c){return c==="g"?"🟩":"🟥";}).join("");}
+function currentRound(){return Math.min(tries+1,MAX_TRIES);}
+function renderStrikes(){
+  var r=over?tries:currentRound();
+  $("stkl").textContent="Round "+r+" of "+MAX_TRIES;
+  var h="",i,cls;
+  for(i=1;i<=MAX_TRIES;i++){
+    cls="dot";
+    if(over&&won&&i<=tries) cls+=" win";
+    else if(i<=tries) cls+=" miss";
+    else if(!over&&i===r) cls+=" on";
+    h+='<span class="'+cls+'"></span>';
+  }
+  $("stks").innerHTML=h;
+}
+function renderGuesses(){
+  var g=$("guesses");
+  if(!attemptMarks.length){g.hidden=true;g.innerHTML="";return;}
+  g.hidden=false;
+  g.innerHTML=attemptMarks.map(function(m){return '<div class="gl">'+emGrid(m)+"</div>";}).join("");
+}
+function lockLabel(){
+  var r=currentRound();
+  if(r<=1) return "Lock it in 🔒";
+  return "Lock in Round "+r+" 🔒";
+}
+
+function show(which){
+  $("game").hidden=(which!=="game");
+  $("result").hidden=(which!=="result");
+  window.scrollTo(0,0);
+}
+
+/* ===== GAME ===== */
+function start(){
+  if(over){} // play-next is allowed after a finished game; also allowed at boot
+  var items=pickFive();
+  var correct=items.slice().sort(byBorn);
+  correctPos={};correct.forEach(function(x,i){correctPos[x.id]=i;});
+  locked={};tries=0;attemptMarks=[];won=false;over=false;sel=-1;
+  var ord,t=0;
+  do{ord=shuffle(items);t++;}while(t<30&&ord.filter(function(x,i){return correctPos[x.id]===i;}).length>1);
+  order=ord;
+  clearFX();
+  $("hint").innerHTML="Drag the <b>≡</b> handle to move a name, or <b>tap two names to swap them</b>. Oldest on top.";
+  $("lock").textContent=lockLabel();
+  $("lock").disabled=false;
+  renderStrikes();renderGuesses();buildList();show("game");
+}
+function buildList(){
+  var L=$("list");L.innerHTML="";els={};L.style.height=(order.length*H)+"px";
+  order.forEach(function(it){
+    var r=document.createElement("div");r.className="row";r.tabIndex=0;r.setAttribute("data-id",it.id);
+    r.innerHTML='<div class="rk"></div><div class="nm"><b></b><i></i></div><div class="grip" title="Drag">≡</div>';
+    r.querySelector("b").textContent=it.name;r.querySelector("i").textContent=it.tag;
+    els[it.id]=r;L.appendChild(r);
+  });
+  layout();
+}
+function layout(skipId){
+  order.forEach(function(it,i){
+    var r=els[it.id],isLock=!!locked[it.id],marked=tries>0&&!over;
+    r.querySelector(".rk").textContent=i+1;
+    r.classList.toggle("sel",i===sel);
+    r.classList.toggle("ok",isLock);
+    r.classList.toggle("bad",marked&&!isLock);
+    r.classList.toggle("locked",isLock);
+    r.querySelector(".grip").textContent=isLock?"🔒":"≡";
+    r.querySelector(".grip").title=isLock?"Locked in":"Drag";
+    if(it.id!==skipId)r.style.transform="translateY("+(i*H)+"px)";
+  });
+}
+function swapUnlocked(a,b){
+  if(locked[order[a].id]||locked[order[b].id])return false;
+  var t=order[a];order[a]=order[b];order[b]=t;return true;
+}
+$("list").addEventListener("click",function(e){
+  if(over||Date.now()-lastDragAt<250)return;
+  var r=e.target.closest(".row");if(!r)return;
+  var i=order.findIndex(function(x){return x.id===r.getAttribute("data-id");});
+  if(locked[order[i].id]){sel=-1;layout();return;}
+  if(sel<0){sel=i;}else if(sel===i){sel=-1;}else{swapUnlocked(sel,i);sel=-1;}
+  layout();
+});
+$("list").addEventListener("keydown",function(e){
+  if(over)return;
+  var r=e.target.closest(".row");if(!r)return;
+  var i=order.findIndex(function(x){return x.id===r.getAttribute("data-id");});
+  if(locked[order[i].id])return;
+  if((e.key==="ArrowUp"||e.key==="ArrowDown")){
+    e.preventDefault();
+    var dir=e.key==="ArrowUp"?-1:1,j=i+dir;
+    while(j>=0&&j<order.length&&locked[order[j].id])j+=dir;
+    if(j>=0&&j<order.length){swapUnlocked(i,j);sel=-1;layout();els[order[j].id].focus();}
+  }else if(e.key==="Enter"||e.key===" "){e.preventDefault();r.click();}
+});
+$("list").addEventListener("pointerdown",function(e){
+  var g=e.target.closest(".grip");if(!g)return;
+  var r=g.closest(".row");var id=r.getAttribute("data-id");
+  if(over||locked[id])return;
+  var idx=order.findIndex(function(x){return x.id===id;});
+  e.preventDefault();
+  try{g.setPointerCapture(e.pointerId);}catch(_){}
+  var rect=r.getBoundingClientRect();
+  drag={id:id,el:r,grip:g,pid:e.pointerId,idx:idx,off:e.clientY-rect.top};
+  sel=-1;r.classList.add("drag");layout(id);
+});
+function dragMove(e){
+  if(!drag||e.pointerId!==drag.pid)return;
+  var Lr=$("list").getBoundingClientRect();
+  var top=e.clientY-Lr.top-drag.off;
+  var max=(order.length-1)*H;
+  top=Math.max(0,Math.min(max,top));
+  drag.el.style.transform="translateY("+top+"px)";
+  var ni=Math.max(0,Math.min(order.length-1,Math.round(top/H)));
+  if(ni!==drag.idx){
+    var it=order.splice(drag.idx,1)[0];
+    order.splice(ni,0,it);
+    order=settleLocked(order);
+    drag.idx=order.findIndex(function(x){return x.id===drag.id;});
+    layout(drag.id);
+  }
+  if(e.clientY>window.innerHeight-70)window.scrollBy(0,12);else if(e.clientY<70)window.scrollBy(0,-12);
+}
+function dragEnd(e){
+  if(!drag||(e&&e.pointerId!==drag.pid))return;
+  var d=drag;drag=null;lastDragAt=Date.now();
+  d.el.classList.remove("drag");
+  d.el.style.transform="translateY("+(d.idx*H)+"px)";
+  try{d.grip.releasePointerCapture(d.pid);}catch(_){}
+  layout();
+}
+document.addEventListener("pointermove",dragMove);
+document.addEventListener("pointerup",dragEnd);
+document.addEventListener("pointercancel",dragEnd);
+
+/* ===== SUBMIT / RESULT ===== */
+function titleFor(didWin,nTries,lastCorrect,n){
+  if(didWin&&nTries===1)return ["👑 Hall of Famer","Nailed it on the first try. Frame this."];
+  if(didWin&&nTries===2)return ["🎤 Headliner","Solved it with a round to spare."];
+  if(didWin&&nTries===3)return ["🎸 Clutch Performer","Saved it in Round 3."];
+  var r=lastCorrect/n;
+  if(r>=0.7)return ["🎒 Roadie","So close. The last few birthdays got you."];
+  if(r>=0.4)return ["🎤 Karaoke Night Regular","You had some of it. Play the next five."];
+  return ["🦻 Lost Backstage","Bold strategy. Your friends need to see this."];
+}
+function link(){return /^https?:/.test(location.protocol)?location.href.split("#")[0]:FALLBACK_URL;}
+function submitGuess(){
+  if(over)return;
+  if(attemptMarks.length>=MAX_TRIES){over=true;showResult();return;}
+  sel=-1;
+  var marks=rowMarks();
+  attemptMarks.push(marks);
+  var n=order.length,correctN=0,i;
+  for(i=0;i<n;i++){
+    if(marks[i]==="g"){locked[order[i].id]=true;correctN++;}
+  }
+  tries=attemptMarks.length;
+  var allGood=correctN===n;
+  if(allGood){
+    won=true;over=true;
+    showResult();
+    return;
+  }
+  layout();renderStrikes();renderGuesses();
+  if(tries>=MAX_TRIES){
+    won=false;over=true;
+    showResult();
+    return;
+  }
+  $("hint").innerHTML="<b>"+correctN+" of "+n+" locked in.</b> Greens stay put. Rearrange the red names for <b>Round "+currentRound()+"</b> — we won't show the answer yet.";
+  $("lock").textContent=lockLabel();
+}
+$("lock").addEventListener("click",function(e){
+  e.preventDefault();
+  SFX.unlock();
+  submitGuess();
+});
+
+function showResult(){
+  over=true;
+  $("lock").disabled=true;
+  var n=order.length;
+  var last=attemptMarks[attemptMarks.length-1]||[];
+  var lastCorrect=last.filter(function(c){return c==="g";}).length;
+  var T=titleFor(won,tries,lastCorrect,n);
+  var grid=attemptMarks.map(emGrid).join("\n");
+  var correct=order.slice().sort(byBorn);
+  var headline,cta,challengeLine;
+  if(won){
+    headline=tries+"<small>/3</small>";
+    cta="Can you beat "+tries+"/3? 🎯";
+    challengeLine="🎸 I solved Five That Are Still Alive in "+tries+"/3\n"+grid+"\nTag a friend who'd fail this 😂\n"+link()+"\nby Adrian Loepp / Flippin' Mind";
+  }else{
+    headline=lastCorrect+"<small>/"+n+"</small>";
+    cta="I got "+lastCorrect+"/"+n+" in 3 rounds. Can you solve it? 🎯";
+    challengeLine="🎸 I got "+lastCorrect+"/"+n+" on Five That Are Still Alive. Can you solve it in 3?\n"+grid+"\nTag a friend who'd fail this 😂\n"+link()+"\nby Adrian Loepp / Flippin' Mind";
+  }
+  $("rs").innerHTML=headline;
+  $("rt").textContent=T[0];$("rr").textContent=T[1];
+  $("rg").textContent=grid;
+  $("rc").textContent=cta;
+  lastShare="Five That Are Still Alive 🎸\n"+grid+"\n"+(won?"Solved in "+tries+"/3":lastCorrect+"/"+n+" after 3 rounds")+" · "+T[0]+"\n"+cta+"\nTag a friend who'd fail this 👇\n"+link()+"\nby Adrian Loepp / Flippin' Mind";
+  lastChallenge=challengeLine;
+  var h="",finalMarks=last;
+  correct.forEach(function(x,i){
+    var gi=order.findIndex(function(o){return o.id===x.id;});
+    var tied=correct.some(function(o,j){return j!==i&&o.age===x.age;});
+    var c=finalMarks[gi];
+    h+='<div class="rv '+(c==="g"?"":"r")+'"><div class="rk">'+(i+1)+'</div><div class="nm"><b>'+esc(x.name)+(tied?'<span class="tie">SAME AGE</span>':'')+'</b><i>'+esc(x.tag)+(c==="g"?"":" · you put them #"+(gi+1))+'</i></div><div class="ag"><b>'+x.age+'</b><span>b. '+fmt(x.born)+'</span></div></div>';
+  });
+  $("revlist").innerHTML=h;
+  $("fb").hidden=!/^https?:/.test(location.protocol);
+  $("lock").disabled=true;
+  $("game").hidden=true;
+  $("result").hidden=true;
+  SFX.unlock();
+  openCeleb(won,tries,lastCorrect,n,T,grid);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function confetti(){var E=["🎸","🎤","🥁","🎶","⭐","🎉"];for(var i=0;i<28;i++){(function(i){var s=document.createElement("span");s.className="conf";s.textContent=E[i%E.length];s.style.left=(Math.random()*95)+"vw";s.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(s);setTimeout(function(){s.remove();},3500);})(i);}}
+function copyText(t){
+  function fb(){var ta=$("ta");ta.value=t;ta.focus();ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}return ok;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t).then(function(){return true;},function(){return fb();});}
+  return Promise.resolve(fb());
+}
+function shareOrCopy(t,okMsg){
+  if(navigator.share){navigator.share({text:t}).catch(function(err){if(err&&err.name==="AbortError")return;copyText(t).then(function(ok){toast(ok?okMsg:"Long-press to copy: "+t.slice(0,40)+"…");});});return;}
+  copyText(t).then(function(ok){toast(ok?okMsg:"Couldn't copy — try again");});
+}
+$("share").addEventListener("click",function(){shareOrCopy(lastShare,"Copied! Paste it in a post or comment 📋");});
+$("copy").addEventListener("click",function(){copyText(lastShare).then(function(ok){toast(ok?"Copied! Paste it in a post or comment 📋":"Couldn't copy — try again");});});
+$("tag").addEventListener("click",function(){shareOrCopy(lastChallenge,"Copied! Paste it and tag a friend 👯");});
+function openFbShare(){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link()),"_blank","noopener");}
+$("fb").addEventListener("click",openFbShare);
+$("celebFb").addEventListener("click",openFbShare);
+$("next").addEventListener("click",function(){if(!over)return;start();});
+
+function setOrderByNames(names){
+  var by={};order.forEach(function(x){by[x.name]=x;});
+  var next=names.map(function(n){return by[n];});
+  if(next.some(function(x){return !x;}))return false;
+  order=settleLocked(next);sel=-1;layout();return true;
+}
+
+$("celebNext").addEventListener("click",function(){if(!over)return;start();});
+$("celebShare").addEventListener("click",function(){shareOrCopy(lastShare,won?"Copied! Paste your win in a post 📋":"Copied! Paste it in a post or comment 📋");});
+$("celebAnswers").addEventListener("click",function(){hideCeleb();show("result");});
+$("mute").addEventListener("click",function(){SFX.setMuted(!SFX.muted);});
+$("celebFx").addEventListener("pointerdown",function(e){
+  var r=$("celebFx").getBoundingClientRect();
+  Celeb.hitBalloon(e.clientX-r.left,e.clientY-r.top);
+});
+SFX.updateMuteUI();
+
+start();
+/* test hook */
+window.__game={
+  start:start,
+  playNext:function(){if(!over)return false;start();return true;},
+  getOrder:function(){return order.map(function(x){return x.name;});},
+  setOrder:setOrderByNames,
+  submit:submitGuess,
+  getLocked:function(){return order.filter(function(x){return locked[x.id];}).map(function(x){return x.name;});},
+  getTries:function(){return tries;},
+  getRoundLabel:function(){return $("stkl").textContent;},
+  getMarks:function(){return attemptMarks.map(function(m){return m.slice();});},
+  isOver:function(){return over;},
+  didWin:function(){return won;},
+  correctNames:function(){return order.slice().sort(byBorn).map(function(x){return x.name;});},
+  share:function(){return lastShare;},
+  lastIds:function(){return lastIds.slice();},
+  usedCount:function(){var n=0,id;for(id in usedIds) if(usedIds[id]) n++;return n;},
+  poolSize:function(){return POOL.length;},
+  resultVisible:function(){return !$("result").hidden;},
+  gameVisible:function(){return !$("game").hidden;},
+  overlayVisible:function(){return !$("celeb").hidden;},
+  overlayIsWin:function(){return $("celeb").className.indexOf("win")>=0;},
+  overlayHead:function(){return $("celebHead").textContent;},
+  seeAnswers:function(){hideCeleb();show("result");},
+  hasNewRoundButton:function(){return /new round/i.test(document.body.innerText);},
+  ageOf:ageOf,POOL:POOL,SFX:SFX,Celeb:Celeb
+};
+})();
+</script>
+</body>
+</html>
