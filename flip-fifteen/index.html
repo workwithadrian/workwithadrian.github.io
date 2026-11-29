@@ -321,7 +321,7 @@ function showWin(){
   el("winBreak").innerHTML=parts.join("<br>");
   el("winFact").textContent=secret.fact;
   el("shareText").textContent=shareText();
-  el("winCredit").innerHTML='Photo: '+secret.credit.replace(/&/g,"&").replace(/</g,"<")+' <a href="'+secret.source+'" target="_blank" rel="noopener">Source</a>';
+  var wc=el("winCredit");wc.textContent="Photo: "+secret.credit+" ";var a=document.createElement("a");a.href=secret.source;a.target="_blank";a.rel="noopener";a.textContent="Source";wc.appendChild(a);
 }
 el("shareBtn").addEventListener("click",function(){
   var t=shareText(),fb=el("shareFb");
