@@ -560,7 +560,7 @@ function buildMarquee(){
 }
 function fillReel(id,face){
   var el=$(id);if(!el)return;
-  var icons=["⭐","🍒","💎","7️⃣","🎸","🎤","⭐","🍒"],i,h="";
+  var icons=["⭐","🏛️","📜","🎓","🏺","⏳","⭐","📚"],i,h="";
   for(i=0;i<9;i++)h+="<div>"+icons[i%icons.length]+"</div>";
   h+="<div>"+face+"</div>";
   el.innerHTML=h;
@@ -584,7 +584,7 @@ function openCeleb(isWin,nTries,lastCorrect,n,T,grid){
   var reels=$("reels");
   if(isWin&&!reduceMotion){
     reels.hidden=false;
-    var face=nTries===1?"7️⃣":nTries===2?"🎸":"⭐";
+    var face=nTries===1?"🏛️":nTries===2?"🎓":"📜";
     fillReel("reel0",face);fillReel("reel1",face);fillReel("reel2",face);
   }else{
     reels.hidden=true;
@@ -768,13 +768,12 @@ document.addEventListener("pointercancel",dragEnd);
 
 /* ===== SUBMIT / RESULT ===== */
 function titleFor(didWin,nTries,lastCorrect,n){
-  if(didWin&&nTries===1)return ["👑 Hall of Famer","Nailed it on the first try. Frame this."];
-  if(didWin&&nTries===2)return ["🎤 Headliner","Solved it with a round to spare."];
-  if(didWin&&nTries===3)return ["🎸 Clutch Performer","Saved it in Round 3."];
-  var r=lastCorrect/n;
-  if(r>=0.7)return ["🎒 Roadie","So close. A couple of dates got you."];
-  if(r>=0.4)return ["🎤 Karaoke Night Regular","You had some of it. Come back tomorrow for a new five."];
-  return ["🦻 Lost Backstage","Bold strategy. Your friends need to see this."];
+  if(didWin&&nTries===1)return ["🏛️ Distinguished Historian","Nailed it on the first try. Frame this."];
+  if(didWin&&nTries===2)return ["🎓 Professor","Solved it with a round to spare."];
+  if(didWin&&nTries===3)return ["📜 Scholar","Saved it in Round 3."];
+  if(lastCorrect>=4)return ["📚 Graduate Student","So close. A couple of dates got you."];
+  if(lastCorrect>=2)return ["✏️ Freshman","You had some of it. Come back tomorrow for a new five."];
+  return ["😴 Skipped History Class","Bold strategy. Your friends need to see this."];
 }
 function link(){return /^https?:/.test(location.protocol)?location.href.split("#")[0]:FALLBACK_URL;}
 function submitGuess(){
