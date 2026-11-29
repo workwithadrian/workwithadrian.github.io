@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "five-still-alive/og.png.b64"
+      - "history/og.png.b64"
       - ".github/workflows/decode-og.yml"
 permissions:
   contents: write
@@ -13,16 +14,31 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
-      - name: Decode and commit og.png if missing
+      - name: Decode and commit og.png files if missing
         run: |
           set -euo pipefail
-          if [ -f five-still-alive/og.png ]; then
-            echo "og.png already present"
+          changed=0
+          decode_one() {
+            local dir="$1"
+            if [ -f "$dir/og.png" ]; then
+              echo "$dir/og.png already present"
+              return 0
+            fi
+            if [ ! -f "$dir/og.png.b64" ]; then
+              echo "no b64 for $dir"
+              return 0
+            fi
+            base64 -d "$dir/og.png.b64" > "$dir/og.png"
+            git add "$dir/og.png"
+            changed=1
+          }
+          decode_one five-still-alive
+          decode_one history
+          if [ "$changed" -eq 0 ]; then
+            echo "nothing to commit"
             exit 0
           fi
-          base64 -d five-still-alive/og.png.b64 > five-still-alive/og.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add five-still-alive/og.png
           git commit -m "Add decoded Open Graph PNG"
           git push
