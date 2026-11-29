@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>History Mystery — Flippin' Mind</title>
-<meta name="description" content="Can you sort 5 things that happened on this day, oldest to newest? You get 3 rounds. A Flippin' Mind game by Adrian Loepp.">
+<meta name="description" content="Nine That Define: can you sort 9 things that happened on this day, oldest to newest? You get 3 rounds. A Flippin' Mind game by Adrian Loepp.">
 <meta property="og:title" content="History Mystery">
-<meta property="og:description" content="Can you sort 5 things that happened on this day, oldest to newest? You get 3 rounds. Most people can't nail it on the first try.">
+<meta property="og:description" content="Nine That Define: can you sort 9 things that happened on this day, oldest to newest? You get 3 rounds. Most people can't nail it on the first try.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://workwithadrian.github.io/history-mystery/">
 <meta property="og:image" content="https://workwithadrian.github.io/history-mystery/og.png">
@@ -14,12 +14,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="History Mystery">
-<meta name="twitter:description" content="Can you sort 5 things that happened on this day, oldest to newest? You get 3 rounds. Most people can't nail it on the first try.">
+<meta name="twitter:description" content="Nine That Define: can you sort 9 things that happened on this day, oldest to newest? You get 3 rounds. Most people can't nail it on the first try.">
 <meta name="twitter:image" content="https://workwithadrian.github.io/history-mystery/og.png">
 <link rel="canonical" href="https://workwithadrian.github.io/history-mystery/">
 <meta name="theme-color" content="#12142b">
 <style>
-:root{--bg:#12142b;--card:#1c1f42;--card2:#262a58;--ink:#f6f6ff;--mut:#a9acd6;--gold:#ffc83d;--pink:#ff4f8b;--green:#2fd27a;--red:#ff5a5f;--H:76px}
+:root{--bg:#12142b;--card:#1c1f42;--card2:#262a58;--ink:#f6f6ff;--mut:#a9acd6;--gold:#ffc83d;--pink:#ff4f8b;--green:#2fd27a;--red:#ff5a5f;--H:60px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body{min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#3a2a78 0%,transparent 60%),var(--bg)}
@@ -32,9 +32,10 @@ h1{font-size:28px;line-height:1.05;margin:14px 0 6px;font-weight:900}
 
 .gamelogo{text-align:center;font-size:15px;font-weight:900;letter-spacing:.4px;margin:6px 0 8px}
 .gamelogo span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-h1.otd{font-size:38px;line-height:1;margin:2px 0 0;font-weight:900;text-align:center;letter-spacing:.6px}
-.otd-date{margin:6px 0 12px;text-align:center;font-size:28px;font-weight:800;color:var(--gold);letter-spacing:.3px;line-height:1.15}
+h1.otd{font-size:32px;line-height:1;margin:2px 0 0;font-weight:900;text-align:center;letter-spacing:.6px}
+.otd-date{margin:4px 0 2px;text-align:center;font-size:24px;font-weight:800;color:var(--gold);letter-spacing:.3px;line-height:1.15}
 #game .sub{margin:10px 0 0;font-size:13.5px}
+.tagline{text-align:center;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
 
 h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);margin:0 0 14px;font-size:15px;line-height:1.35}
@@ -50,7 +51,7 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backgr
 .stkl{font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.4px;white-space:nowrap}
 .edge{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:var(--gold);margin:6px 4px}
 #list{position:relative;touch-action:pan-y}
-.row{position:absolute;left:0;right:0;height:calc(var(--H) - 6px);display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid #343a7a;border-radius:14px;padding:0 0 0 10px;transition:transform .18s ease,box-shadow .15s,border-color .15s,background .15s;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
+.row{position:absolute;left:0;right:0;height:calc(var(--H) - 6px);display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid #343a7a;border-radius:12px;padding:4px 0 4px 8px;overflow:hidden;transition:transform .18s ease,box-shadow .15s,border-color .15s,background .15s;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none}
 .row:focus-visible{border-color:var(--gold)}
 .row.sel{border-color:var(--gold);background:var(--card2);box-shadow:0 0 0 3px rgba(255,200,61,.25)}
 .row.drag{transition:box-shadow .15s,background .15s,border-color .15s;z-index:5;box-shadow:0 12px 28px rgba(0,0,0,.55);border-color:var(--pink);background:var(--card2)}
@@ -61,11 +62,11 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backgr
 .row.bad .rk{background:var(--red);color:#fff}
 .row.locked{cursor:default}
 .row.locked .grip{color:var(--green);cursor:default;font-size:18px}
-.rk{flex:0 0 26px;height:26px;border-radius:50%;background:#0d0f22;color:var(--gold);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rk{flex:0 0 24px;height:24px;border-radius:50%;background:#0d0f22;color:var(--gold);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
 .nm{flex:1;min-width:0}
-.nm b{display:block;font-size:14.5px;line-height:1.2;white-space:normal}
-.nm i{display:block;font-style:normal;font-size:11.5px;color:var(--mut);white-space:normal;margin-top:2px}
-.grip{flex:0 0 54px;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab}
+.nm b{display:block;font-size:13.5px;line-height:1.2;white-space:normal}
+.nm i{display:block;font-style:normal;font-size:11px;line-height:1.2;color:var(--mut);white-space:normal;margin-top:1px}
+.grip{flex:0 0 44px;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:900;font-size:18px;color:#1b1030;background:linear-gradient(90deg,var(--gold),#ff9d42);cursor:pointer;margin-top:12px}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.45;cursor:default;transform:none}
@@ -73,13 +74,13 @@ h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backgr
 .btn.fb{background:#1877f2;color:#fff;font-size:15px;padding:12px}
 .btn.pink{background:linear-gradient(90deg,var(--pink),#ff8a5b);color:#fff}
 .guesses{text-align:center;margin:8px 0 10px}
-.guesses .gl{font-size:22px;letter-spacing:2px;line-height:1.35;word-break:break-all}
+.guesses .gl{font-size:19px;letter-spacing:1px;line-height:1.35;word-break:break-all}
 .hero{text-align:center;padding:10px 0 4px}
 .score{font-size:64px;font-weight:900;line-height:1}
 .score small{font-size:30px;color:var(--mut)}
 .title{font-size:22px;font-weight:900;margin:6px 0 2px;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .roast{color:var(--mut);font-size:14px;margin:0 8px}
-.grid{font-size:26px;letter-spacing:2px;margin:12px 0 2px;line-height:1.25;word-break:break-all}
+.grid{font-size:22px;letter-spacing:1px;margin:12px 0 2px;line-height:1.25;word-break:break-all}
 .cta{text-align:center;font-weight:800;margin:10px 0 0;font-size:16px}
 .rev{margin-top:18px}
 .rev h3{margin:0 0 8px;font-size:14px;letter-spacing:1.4px;color:var(--mut)}
@@ -123,7 +124,7 @@ textarea.hid{position:fixed;opacity:0;pointer-events:none;top:0}
 .celeb-rank{font-size:22px;font-weight:900;margin:6px 0 2px;color:var(--gold)}
 #celeb.lose .celeb-rank{color:#c9d4ff}
 .celeb-score{font-size:28px;font-weight:900;margin:0 0 8px}
-.celeb-grid{font-size:24px;letter-spacing:2px;margin:6px 0 12px;line-height:1.35;white-space:pre-line;word-break:normal}
+.celeb-grid{font-size:clamp(16px,5vw,22px);letter-spacing:1px;margin:6px 0 12px;line-height:1.35;white-space:pre-line;word-break:normal}
 .reels{display:flex;justify-content:center;gap:8px;margin:8px 0 14px}
 .reel{width:58px;height:70px;border-radius:12px;background:#0d0f22;border:2px solid var(--gold);overflow:hidden;box-shadow:inset 0 0 12px rgba(255,200,61,.25),0 0 12px rgba(255,200,61,.35);position:relative}
 .reel-track{display:flex;flex-direction:column;align-items:center;animation:spinreel .9s cubic-bezier(.2,.8,.2,1) both;font-size:36px;line-height:70px}
@@ -166,12 +167,13 @@ a.btn{box-sizing:border-box}
     <div class="gamelogo">History <span>Mystery</span></div>
     <h1 class="otd" id="otd">ON THIS DAY...</h1>
     <p class="otd-date" id="otdDate"></p>
+    <p class="tagline" id="tagline">Nine That Define</p>
     <div class="soon" id="soon" hidden>
       <div class="soon-title">New puzzle coming soon</div>
       <div class="tl">New puzzle every 24 hours</div>
       <div class="cd" id="cdSoon">--:--:--</div>
     </div>
-    <div class="edge"><span>▲ OLDEST</span><span id="cnt">5 events</span></div>
+    <div class="edge"><span>▲ OLDEST</span><span id="cnt">9 events</span></div>
     <div id="list"></div>
     <div class="edge"><span>▼ NEWEST</span><span></span></div>
     <div class="stkbar"><div class="stkl" id="stkl"></div><div class="stks" id="stks"></div></div>
@@ -205,7 +207,7 @@ a.btn{box-sizing:border-box}
       <div class="legend">🟩 right spot · 🟥 wrong spot · years revealed after you finish</div>
       <div id="revlist"></div>
     </div>
-    <div class="foot">Made by Adrian Loepp · Flippin' Mind<br>Events verified from Wikipedia · A new five every day<br>More games at <a href="https://flippinmind.com" target="_blank" rel="noopener">Flippin' Mind</a></div>
+    <div class="foot">Made by Adrian Loepp · Flippin' Mind<br>Events verified from Wikipedia · Nine That Define · New puzzle every 24 hours<br>More games at <a href="https://flippinmind.com" target="_blank" rel="noopener">Flippin' Mind</a></div>
   </section>
 </div>
 <div id="celeb" hidden>
@@ -247,10 +249,13 @@ a.btn{box-sizing:border-box}
 // Link used in share text when the page is opened from file:// (swap for the real hosted URL once published).
 var FALLBACK_URL="https://workwithadrian.github.io/history-mystery/";
 var MAX_TRIES=3;
-var SET_SIZE=5;
+var SET_SIZE=9; /* daily sets are 9 events; the game itself works with any count >= MIN_SET */
+var MIN_SET=3;
+var TAGLINES={7:"Seven Dates from Heaven",8:"Eight That Were Great",9:"Nine That Define",10:"Ten from Way Back When"};
+function taglineFor(n){return TAGLINES[n]||(n+" events from this day");}
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var MON_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
-/* Century of a year: 1520 -> 16 (16th century CE). Negative years are BCE, same numbering. Ready for a future century picker; today's daily five stays mixed-era. */
+/* Century of a year: 1520 -> 16 (16th century CE). Negative years are BCE, same numbering. Ready for a future century picker; the daily set stays mixed-era. */
 function centuryOf(year){
   if(year>0) return Math.ceil(year/100);
   if(year<0) return Math.ceil(-year/100);
@@ -260,25 +265,37 @@ function eraOf(year){return year<0?"BCE":"CE";}
 /* Daily puzzles keyed by local date MM-DD. Years stay hidden until the reveal. Each event is tagged with year, century, and era. */
 var PUZZLES={
   "11-28":[
-    {id:"e1520",year:1520,century:16,era:"CE",clue:"After 38 days in a winding strait, an expedition sails into a calm sea.",hint:"They named the ocean for how peaceful it looked.",what:"Ferdinand Magellan's expedition completes the first passage through the Strait of Magellan and enters the Pacific Ocean."},
+    {id:"e1240",year:1240,century:13,era:"CE",clue:"Steppe horsemen set up catapults outside a great river city's gates.",hint:"The walls fell nine days later.",what:"Mongol forces under Batu Khan begin the siege of Kiev; the city falls on 6 December."},
+    {id:"e1443",year:1443,century:15,era:"CE",clue:"A commander quits a sultan's army and raises a black-eagle flag at home.",hint:"He defied that empire for 25 years.",what:"Skanderbeg takes Krujë and raises the Albanian flag, launching his revolt against the Ottoman Empire."},
+    {id:"e1520",year:1520,century:16,era:"CE",clue:"After 38 days in a winding strait, an expedition sails into a calm sea.",hint:"The ocean was named for how calm it looked.",what:"Ferdinand Magellan's expedition completes the first passage through the Strait of Magellan and enters the Pacific Ocean."},
+    {id:"e1660",year:1660,century:17,era:"CE",clue:"After a lecture, twelve curious men agree to start a club for experiments.",hint:"Now the oldest science academy still running.",what:"At Gresham College in London, twelve men including Christopher Wren and Robert Boyle found what becomes the Royal Society."},
     {id:"e1814",year:1814,century:19,era:"CE",clue:"A London newspaper becomes the first to be printed by steam.",hint:"The press was built by two German inventors.",what:"Overnight, The Times of London is printed for the first time on a steam-powered press built by Koenig and Bauer."},
+    {id:"e1893",year:1893,century:19,era:"CE",clue:"Women vote in a national election, a first for a self-governing country.",hint:"It happened in the South Pacific.",what:"New Zealand holds its general election, the first in a self-governing country in which women could vote."},
     {id:"e1925",year:1925,century:20,era:"CE",clue:"A Saturday barn dance goes on the air from Nashville.",hint:"It later took a much more famous name.",what:"Nashville's WSM Barn Dance begins broadcasting; it later becomes the Grand Ole Opry."},
-    {id:"e1967",year:1967,century:20,era:"CE",clue:"A radio signal from the sky is found to pulse, steadily, once a second or so.",hint:"A graduate student was the first to notice it.",what:"Jocelyn Bell Burnell discovers the first pulsar, PSR B1919+21, later announced with Antony Hewish."},
-    {id:"e1989",year:1989,century:20,era:"CE",clue:"After weeks of protest, a ruling party in Central Europe agrees to give up its monopoly on power.",hint:"The change stayed mostly peaceful, and took its name from that.",what:"In Czechoslovakia's Velvet Revolution, the Communist Party announces it will give up its monopoly on political power."}
+    {id:"e1967",year:1967,century:20,era:"CE",clue:"A radio signal from space is found to pulse like clockwork.",hint:"A graduate student noticed it first.",what:"Jocelyn Bell Burnell discovers the first pulsar, PSR B1919+21, later announced with Antony Hewish."},
+    {id:"e1989",year:1989,century:20,era:"CE",clue:"After weeks of protest, a ruling party gives up its monopoly on power.",hint:"It was named for how peaceful it stayed.",what:"In Czechoslovakia's Velvet Revolution, the Communist Party announces it will give up its monopoly on political power."}
   ],
   "11-29":[
-    {id:"e618",year:618,century:7,era:"CE",clue:"After a long standoff, a rising dynasty crushes a rival at a shallow stream and secures the heartland.",hint:"The victors would rule for nearly three centuries.",what:"The Tang dynasty defeats Xue Rengao at the Battle of Qianshuiyuan, ending the rival Qin state and securing Guanzhong."},
-    {id:"e1777",year:1777,century:18,era:"CE",clue:"A Spanish expedition founds the first civilian town on a far Pacific shore of the empire.",hint:"It later became the most populous city in its state.",what:"San Jose, California, is founded as Pueblo de San José de Guadalupe, the first civilian settlement in Alta California."},
-    {id:"e1890",year:1890,century:19,era:"CE",clue:"A new constitution takes effect, and an empire's first elected parliament comes to order.",hint:"The era was named for the emperor who opened the country to the world.",what:"Japan's Meiji Constitution goes into effect, and the first session of the Imperial Diet convenes."},
-    {id:"e1929",year:1929,century:20,era:"CE",clue:"An expedition becomes the first to look down on the bottom of the world from the air.",hint:"They took off from a camp called Little America.",what:"Richard E. Byrd and his crew complete the first flight over the South Pole, flying the Ford Trimotor Floyd Bennett from Little America and back."},
-    {id:"e1972",year:1972,century:20,era:"CE",clue:"Two paddles and a bouncing blip go on sale, and a new kind of arcade game takes off.",hint:"A California company built it after a practice assignment went surprisingly well.",what:"Atari announces and begins releasing Pong, the first commercially successful video game."}
+    {id:"e618",year:618,century:7,era:"CE",clue:"A rising dynasty crushes a rival by a stream and secures its heartland.",hint:"The winners ruled for nearly 300 years.",what:"The Tang dynasty defeats Xue Rengao at the Battle of Qianshuiyuan, ending the rival Qin state and securing Guanzhong."},
+    {id:"e1114",year:1114,century:12,era:"CE",clue:"Before dawn, a huge quake rocks the crusader lands of the Near East.",hint:"Several walled cities were hit at once.",what:"The Marash earthquake strikes before dawn, damaging Crusader-held Marash, Antioch, Edessa and nearby towns."},
+    {id:"e1612",year:1612,century:17,era:"CE",clue:"A few merchant galleons beat a Portuguese fleet off western India.",hint:"A trading company's foothold grew into an empire.",what:"At the Battle of Swally near Surat, English East India Company ships defeat a Portuguese fleet."},
+    {id:"e1777",year:1777,century:18,era:"CE",clue:"Spain founds the first civilian town on a far Pacific shore.",hint:"Today it's a hub of the tech world.",what:"San Jose, California, is founded as Pueblo de San José de Guadalupe, the first civilian settlement in Alta California."},
+    {id:"e1807",year:1807,century:19,era:"CE",clue:"A royal court flees an invading army by sailing across the ocean.",hint:"Its new capital was in South America.",what:"The Portuguese royal court sails from Lisbon for Brazil, days before Napoleon's forces invade Portugal."},
+    {id:"e1890",year:1890,century:19,era:"CE",clue:"A new constitution takes effect, and an empire's first parliament meets.",hint:"The era was named for its modernizing emperor.",what:"Japan's Meiji Constitution goes into effect, and the first session of the Imperial Diet convenes."},
+    {id:"e1929",year:1929,century:20,era:"CE",clue:"An expedition becomes the first to fly over the bottom of the world.",hint:"They took off from a camp called Little America.",what:"Richard E. Byrd and his crew complete the first flight over the South Pole, flying the Ford Trimotor Floyd Bennett from Little America and back."},
+    {id:"e1972",year:1972,century:20,era:"CE",clue:"Two paddles and a bouncing blip go on sale, and an arcade craze begins.",hint:"It began as a practice project.",what:"Atari announces and begins releasing Pong, the first commercially successful video game."},
+    {id:"e1982",year:1982,century:20,era:"CE",clue:"A singer releases what becomes the best-selling album of all time.",hint:"Its title video had a famous zombie dance.",what:"Michael Jackson releases Thriller, the best-selling album of all time."}
   ],
   "11-30":[
-    {id:"e1292",year:1292,century:13,era:"CE",clue:"After a long dispute over the crown, a chosen noble is seated on a northern throne.",hint:"The ceremony fell on a national saint's day.",what:"John Balliol is inaugurated as King of Scots at Scone, after being chosen in the Great Cause."},
-    {id:"e1782",year:1782,century:18,era:"CE",clue:"In a European capital, envoys sign the first articles of a peace that will end a war for independence.",hint:"The final treaty would be signed in the same city the next year.",what:"American and British commissioners sign the Preliminary Articles of Peace in Paris, later formalized as the 1783 Treaty of Paris."},
-    {id:"e1872",year:1872,century:19,era:"CE",clue:"Two neighboring countries meet on a grassy field for the first match between national sides.",hint:"The game ended without a single goal.",what:"Scotland and England play the first official international football match, a 0–0 draw at Hamilton Crescent in Glasgow."},
-    {id:"e1954",year:1954,century:20,era:"CE",clue:"A stone from the sky punches through a roof and hits a woman taking a nap — a first for that half of the world.",hint:"It bounced off a radio before it reached her.",what:"The Hodges meteorite falls in Sylacauga, Alabama, injuring Ann Hodges, the only well-documented case of a meteorite hitting a person in the Western Hemisphere."},
-    {id:"e2022",year:2022,century:21,era:"CE",clue:"An experimental writing machine is opened to the public and, almost overnight, the world starts talking to it.",hint:"Within two months, a hundred million people had tried it.",what:"OpenAI launches ChatGPT, a generative AI chatbot that popularizes large language models worldwide."}
+    {id:"e978",year:978,century:10,era:"CE",clue:"Sickness and winter force an emperor to abandon a siege on the Seine.",hint:"A relief army was close behind him.",what:"Holy Roman Emperor Otto II lifts his siege of Paris and withdraws to Germany."},
+    {id:"e1292",year:1292,century:13,era:"CE",clue:"After a long dispute, a chosen noble is seated on a northern throne.",hint:"It fell on a national saint's day.",what:"John Balliol is inaugurated as King of Scots at Scone, after being chosen in the Great Cause."},
+    {id:"e1652",year:1652,century:17,era:"CE",clue:"In a winter sea battle, a Dutch admiral beats an English fleet.",hint:"The first of several wars between two sea powers.",what:"In the First Anglo-Dutch War, Maarten Tromp's Dutch fleet defeats Robert Blake's English fleet at the Battle of Dungeness."},
+    {id:"e1782",year:1782,century:18,era:"CE",clue:"Envoys sign the first terms of a peace ending a war for independence.",hint:"The final treaty came a year later, same city.",what:"American and British commissioners sign the Preliminary Articles of Peace in Paris, later formalized as the 1783 Treaty of Paris."},
+    {id:"e1803",year:1803,century:19,era:"CE",clue:"A ship leaves Spain with orphan boys to carry a vaccine across the ocean.",hint:"The vaccine passed from child to child.",what:"The Balmis Expedition sails from A Coruña to bring smallpox vaccine to Spanish America and the Philippines."},
+    {id:"e1872",year:1872,century:19,era:"CE",clue:"Two neighbors meet on a field for the first match between national sides.",hint:"Nobody scored.",what:"Scotland and England play the first official international football match, a 0–0 draw at Hamilton Crescent in Glasgow."},
+    {id:"e1936",year:1936,century:20,era:"CE",clue:"A giant glass-and-iron exhibition hall burns, its glow seen for miles.",hint:"It was built for a famous world's fair.",what:"The Crystal Palace in London is destroyed by fire."},
+    {id:"e1954",year:1954,century:20,era:"CE",clue:"A stone from the sky crashes through a roof and hits a napping woman.",hint:"It bounced off a radio first.",what:"The Hodges meteorite falls in Sylacauga, Alabama, injuring Ann Hodges, the only well-documented case of a meteorite hitting a person in the Western Hemisphere."},
+    {id:"e2022",year:2022,century:21,era:"CE",clue:"An experimental chatbot opens to the public, and the world starts talking.",hint:"100 million users tried it in two months.",what:"OpenAI launches ChatGPT, a generative AI chatbot that popularizes large language models worldwide."}
   ]
 };
 function pad2(n){return (n<10?"0":"")+n;}
@@ -297,11 +314,11 @@ function puzzleFor(key){
   });
 }
 function publishedKeys(){
-  return Object.keys(PUZZLES).filter(function(k){return PUZZLES[k]&&PUZZLES[k].length>=SET_SIZE;}).sort();
+  return Object.keys(PUZZLES).filter(function(k){return PUZZLES[k]&&PUZZLES[k].length>=MIN_SET;}).sort();
 }
 function resolvePuzzleKey(want){
   var items=puzzleFor(want);
-  if(items&&items.length>=SET_SIZE) return want;
+  if(items&&items.length>=MIN_SET) return want;
   var keys=publishedKeys();
   if(!keys.length) return null;
   var earlier=keys.filter(function(k){return k<want;});
@@ -325,7 +342,7 @@ function tickCountdown(){
 }
 
 var $=function(id){return document.getElementById(id);};
-var H=76;
+var H=60;
 var order=[],els={},sel=-1,drag=null,lastDragAt=0,lastShare="",lastChallenge="";
 var tries=0,attemptMarks=[],locked={},correctPos={},won=false,over=false,puzzleKey="";
 function toast(msg){var t=$("toast");t.textContent=msg;t.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){t.className="toast";},2200);}
@@ -699,10 +716,12 @@ function start(){
   var sub=$("sub");
   document.title="History Mystery · "+dateLabel+" — Flippin' Mind";
   if($("resultTitle")) $("resultTitle").textContent="History Mystery · "+dateLabel;
-  if(!items||items.length<SET_SIZE){
+  if(!items||items.length<MIN_SET){
     order=[];locked={};tries=0;attemptMarks=[];won=false;over=true;sel=-1;
     clearFX();
     setSoonMode(true);
+    if($("tagline")) $("tagline").hidden=true;
+    if($("cnt")) $("cnt").textContent="";
     if(sub) sub.innerHTML="New puzzle coming soon. <b>New puzzle every 24 hours.</b>";
     $("hint").innerHTML="New puzzle coming soon. New puzzle every 24 hours.";
     $("lock").disabled=true;
@@ -712,6 +731,8 @@ function start(){
     return;
   }
   setSoonMode(false);
+  if($("tagline")){$("tagline").textContent=taglineFor(items.length);$("tagline").hidden=false;}
+  if($("cnt")) $("cnt").textContent=items.length+" events";
   var correct=items.slice().sort(byYear);
   correctPos={};correct.forEach(function(x,i){correctPos[x.id]=i;});
   locked={};tries=0;attemptMarks=[];won=false;over=false;sel=-1;
@@ -723,7 +744,7 @@ function start(){
   $("hint").innerHTML="Drag the <b>≡</b> handle to move an event, or <b>tap two to swap them</b>. Oldest on top. Years stay hidden until you finish.";
   $("lock").textContent=lockLabel();
   $("lock").disabled=false;
-  renderStrikes();renderGuesses();buildList();show("game");
+  renderStrikes();renderGuesses();show("game");buildList();
   tickCountdown();
 }
 function buildList(){
@@ -734,8 +755,19 @@ function buildList(){
     r.querySelector("b").textContent=it.clue;r.querySelector("i").textContent=it.hint;
     els[it.id]=r;L.appendChild(r);
   });
+  fitRows();
+}
+/* All rows share one height (H) so drag math stays simple: measure the tallest card at the current width. */
+function fitRows(){
+  var L=$("list");if(!order.length)return;
+  var maxH=0;
+  order.forEach(function(it){var r=els[it.id];r.style.height="auto";maxH=Math.max(maxH,r.offsetHeight);});
+  H=Math.max(52,Math.ceil(maxH)+6);
+  order.forEach(function(it){els[it.id].style.height=(H-6)+"px";});
+  L.style.height=(order.length*H)+"px";
   layout();
 }
+window.addEventListener("resize",function(){if(!drag&&order.length)fitRows();});
 function layout(skipId){
   order.forEach(function(it,i){
     var r=els[it.id],isLock=!!locked[it.id],marked=tries>0&&!over;
@@ -818,8 +850,8 @@ function titleFor(didWin,nTries,lastCorrect,n){
   if(didWin&&nTries===1)return ["🏛️ Distinguished Historian","Nailed it on the first try. Frame this."];
   if(didWin&&nTries===2)return ["🎓 Professor","Solved it with a round to spare."];
   if(didWin&&nTries===3)return ["📜 Scholar","Saved it in Round 3."];
-  if(lastCorrect>=4)return ["📚 Graduate Student","So close. A couple of dates got you."];
-  if(lastCorrect>=2)return ["✏️ Freshman","You had some of it. New puzzle every 24 hours."];
+  if(lastCorrect>=Math.ceil(n*0.7))return ["📚 Graduate Student","So close. A couple of dates got you."];
+  if(lastCorrect>=Math.ceil(n*0.35))return ["✏️ Freshman","You had some of it. New puzzle every 24 hours."];
   return ["😴 Skipped History Class","Bold strategy. Your friends need to see this."];
 }
 function link(){return /^https?:/.test(location.protocol)?location.href.split("#")[0]:FALLBACK_URL;}
@@ -878,7 +910,7 @@ function showResult(){
   $("rt").textContent=T[0];$("rr").textContent=T[1];
   $("rg").textContent=grid;
   $("rc").textContent=cta;
-  lastShare="History Mystery · "+prettyKey(puzzleKey)+" 🏛️ "+(won?"Solved in "+tries+"/3":lastCorrect+"/"+n+" after 3 rounds")+"\n"+grid+"\n"+link()+"\nby Adrian Loepp / Flippin' Mind";
+  lastShare="History Mystery · "+prettyKey(puzzleKey)+" 🏛️ "+(won?"Solved in "+tries+"/3":lastCorrect+"/"+n+" after 3 rounds")+"\n"+taglineFor(n)+"\n"+grid+"\n"+link()+"\nby Adrian Loepp / Flippin' Mind";
   lastChallenge=challengeLine;
   var h="",finalMarks=last;
   correct.forEach(function(x,i){
