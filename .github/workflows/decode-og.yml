@@ -5,6 +5,7 @@ on:
     paths:
       - "five-still-alive/og.png.b64"
       - "history/og.png.b64"
+      - "history-mystery/og.png.b64"
       - ".github/workflows/decode-og.yml"
 permissions:
   contents: write
@@ -34,6 +35,7 @@ jobs:
           }
           decode_one five-still-alive
           decode_one history
+          decode_one history-mystery
           if [ "$changed" -eq 0 ]; then
             echo "nothing to commit"
             exit 0
