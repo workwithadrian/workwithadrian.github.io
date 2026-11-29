@@ -35,7 +35,8 @@ h1{font-size:28px;line-height:1.05;margin:14px 0 6px;font-weight:900}
 h1.otd{font-size:32px;line-height:1;margin:2px 0 0;font-weight:900;text-align:center;letter-spacing:.6px}
 .otd-date{margin:4px 0 2px;text-align:center;font-size:24px;font-weight:800;color:var(--gold);letter-spacing:.3px;line-height:1.15}
 #game .sub{margin:10px 0 0;font-size:13.5px}
-.tagline{text-align:center;margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.tagline{text-align:center;margin:0;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.tagsub{text-align:center;margin:2px 0 8px;font-size:12px;line-height:1.3;font-style:italic;color:var(--mut);opacity:.9}
 
 h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);margin:0 0 14px;font-size:15px;line-height:1.35}
@@ -168,6 +169,7 @@ a.btn{box-sizing:border-box}
     <h1 class="otd" id="otd">ON THIS DAY...</h1>
     <p class="otd-date" id="otdDate"></p>
     <p class="tagline" id="tagline">Nine That Define</p>
+    <p class="tagsub" id="tagsub">9 Events that changed the world and the history books</p>
     <div class="soon" id="soon" hidden>
       <div class="soon-title">New puzzle coming soon</div>
       <div class="tl">New puzzle every 24 hours</div>
@@ -721,6 +723,7 @@ function start(){
     clearFX();
     setSoonMode(true);
     if($("tagline")) $("tagline").hidden=true;
+    if($("tagsub")) $("tagsub").hidden=true;
     if($("cnt")) $("cnt").textContent="";
     if(sub) sub.innerHTML="New puzzle coming soon. <b>New puzzle every 24 hours.</b>";
     $("hint").innerHTML="New puzzle coming soon. New puzzle every 24 hours.";
@@ -732,6 +735,7 @@ function start(){
   }
   setSoonMode(false);
   if($("tagline")){$("tagline").textContent=taglineFor(items.length);$("tagline").hidden=false;}
+  if($("tagsub")){$("tagsub").textContent=items.length+" Events that changed the world and the history books";$("tagsub").hidden=false;}
   if($("cnt")) $("cnt").textContent=items.length+" events";
   var correct=items.slice().sort(byYear);
   correctPos={};correct.forEach(function(x,i){correctPos[x.id]=i;});
