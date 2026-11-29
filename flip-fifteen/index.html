@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flip Fifteen · Flippin' Mind</title>
+<meta name="description" content="Flip Fifteen: slide the classic 15 puzzle. Every tile that lands home flips to reveal part of a hidden face. Guess who it is before it's all showing. A Flippin' Mind game by Adrian Loepp.">
+<meta property="og:title" content="Flip Fifteen: guess who's hiding">
+<meta property="og:description" content="Slide the tiles home, flip the picture, guess the face. New puzzle every 24 hours.">
+<meta property="og:url" content="https://workwithadrian.github.io/flip-fifteen/">
+<meta name="theme-color" content="#14110f">
+<style>
+:root{--red:#c8102e;--red2:#9e0b23;--ivory:#f7f1e3;--ivory2:#d9cfb8;--gold:#e3b23c;--gold2:#a87a12;--ink:#14110f;--card:#1f1a17;--text:#f4ede0;--muted:#b3a894;--ok:#3fae5a;--bad:#e0533d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(120% 70% at 50% 0%,#2a211b 0%,var(--ink) 65%)}
+.wrap{max-width:460px;margin:0 auto;padding:14px 14px 28px}
+header{text-align:center;margin:2px 0 10px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:34px;letter-spacing:.5px;margin:0;line-height:1.05}
+.logo .f{color:var(--gold)}
+.logo .n{color:#fff;background:var(--red);padding:0 8px;border-radius:6px;margin-left:4px;box-shadow:inset 0 -3px 0 var(--red2)}
+.sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+.date{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:700}
+.stats{display:flex;justify-content:space-between;gap:6px;margin:10px 0 8px}
+.stat{flex:1;background:var(--card);border:1px solid #3a302a;border-radius:10px;padding:6px 4px;text-align:center}
+.stat b{display:block;font-size:19px;color:#fff}
+.stat span{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.stat.pts b{color:var(--gold)}
+.frame{position:relative;background:linear-gradient(145deg,#2b2b2b,#050505 60%);border-radius:16px;padding:9px;box-shadow:0 10px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.8)}
+.board{position:relative;width:100%;aspect-ratio:1/1;background:#0b0b0b;border-radius:9px;box-shadow:inset 0 3px 8px rgba(0,0,0,.9);touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.tile{position:absolute;left:0;top:0;width:25%;height:25%;padding:2.5px;transition:transform .14s ease-out;cursor:pointer;perspective:600px;-webkit-tap-highlight-color:transparent}
+.inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.tile.home .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.front{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(26px,9vw,42px);color:var(--gold);text-shadow:0 1px 0 #fff6c8,0 -1px 0 var(--gold2),0 2px 3px rgba(0,0,0,.45)}
+.front.red{background:linear-gradient(160deg,#e0263f,var(--red) 45%,var(--red2));box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.3)}
+.front.white{background:linear-gradient(160deg,#fffdf6,var(--ivory) 45%,var(--ivory2));box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.18);color:#c99a22;text-shadow:0 1px 0 #fff8d8,0 -1px 0 #7d5a08,0 1px 2px rgba(0,0,0,.35)}
+.back{transform:rotateY(180deg);background-repeat:no-repeat;background-size:400% 400%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.back i{position:absolute;right:3px;bottom:1px;font-style:normal;font-size:10px;font-weight:700;color:rgba(255,255,255,.75);text-shadow:0 0 3px #000}
+.full{position:absolute;inset:0;z-index:5;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease;pointer-events:none;border-radius:9px}
+.won .full{opacity:1}
+.hint-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
+.guess{margin-top:12px;background:var(--card);border:1px solid #3a302a;border-radius:12px;padding:10px}
+.guess label{font-size:12px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.grow{display:flex;gap:8px;margin-top:6px}
+.grow input{flex:1;min-width:0;font-size:17px;padding:11px 12px;border-radius:9px;border:1px solid #4a3e36;background:#120f0d;color:#fff;outline:none}
+.grow input:focus{border-color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px}
+.btn{background:var(--gold);color:#1b1206;font-weight:800;padding:11px 16px;font-size:16px;box-shadow:inset 0 -3px 0 var(--gold2)}
+.btn:active{transform:translateY(1px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:inset 0 -3px 0 var(--red2)}
+.links{display:flex;justify-content:space-between;margin-top:8px;font-size:13px}
+.link{background:none;color:var(--muted);text-decoration:underline;padding:2px 0}
+.fb{min-height:18px;font-size:14px;margin-top:6px}
+.fb.bad{color:var(--bad)}.fb.ok{color:var(--ok)}
+.wrongs{font-size:13px;color:var(--muted);margin-top:2px}
+.hinttext{font-size:14px;color:var(--gold);margin-top:4px}
+.win{display:none;margin-top:12px;background:linear-gradient(180deg,#2a221c,#1c1714);border:1px solid var(--gold2);border-radius:14px;padding:14px;text-align:center}
+.win.show{display:block}
+.win h2{margin:0;font-family:Georgia,serif;font-size:26px;color:#fff}
+.win .k{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.win .fact{font-size:14.5px;line-height:1.45;color:var(--text);margin:10px 0}
+.score{font-size:44px;font-weight:900;color:var(--gold);line-height:1;margin:8px 0 2px}
+.break{font-size:12.5px;color:var(--muted);line-height:1.6}
+.share{white-space:pre-wrap;text-align:left;background:#0f0c0a;border-radius:9px;padding:10px;font-size:13px;margin:10px 0;border:1px solid #3a302a;font-family:ui-monospace,Menlo,Consolas,monospace}
+.credit{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.credit a{color:var(--muted)}
+.next{text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.next b{color:#fff;font-variant-numeric:tabular-nums;font-size:18px;display:block;margin-top:2px}
+.rules{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:14px;background:var(--card);border-radius:12px;padding:10px 12px;border:1px solid #3a302a}
+.rules b{color:var(--text)}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
+footer a{color:var(--gold)}
+.fallback{display:none;font-size:12.5px;text-align:center;color:var(--gold);margin-top:6px}
+@media (min-width:700px){.wrap{max-width:500px;padding-top:28px}.logo{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="logo"><span class="f">Flip</span><span class="n">15</span></h1>
+  <p class="sub">Slide tiles home. They flip to reveal a face. Guess who it is, the sooner the better.</p>
+  <div class="date" id="dateLabel"></div>
+  <div class="fallback" id="fallback">New puzzle coming soon. Here's the latest one.</div>
+</header>
+<div class="stats">
+  <div class="stat"><b id="sMoves">0</b><span>Moves</span></div>
+  <div class="stat"><b id="sRevealed">0/15</b><span>Flipped</span></div>
+  <div class="stat pts"><b id="sPts">0</b><span>Guess now</span></div>
+</div>
+<div class="frame"><div class="board" id="board" aria-label="Sliding puzzle"><div class="full" id="full"></div></div></div>
+<p class="hint-note">Tap a tile next to the gap, swipe, or use arrow keys.</p>
+<div class="guess" id="guessBox">
+  <label for="guessIn">Who is it?</label>
+  <div class="grow"><input id="guessIn" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name, any time" enterkeyhint="go"><button class="btn" id="guessBtn">Guess</button></div>
+  <div class="fb" id="fb"></div>
+  <div class="wrongs" id="wrongs"></div>
+  <div class="hinttext" id="hintText"></div>
+  <div class="links"><button class="link" id="hintBtn">Need a hint? (−50)</button><button class="link" id="giveBtn">Give up</button></div>
+</div>
+<div class="win" id="win">
+  <div class="k" id="winK">You got it</div>
+  <h2 id="winName"></h2>
+  <div class="score" id="winScore"></div>
+  <div class="break" id="winBreak"></div>
+  <p class="fact" id="winFact"></p>
+  <div class="share" id="shareText"></div>
+  <button class="btn red" id="shareBtn">Share my score</button>
+  <div class="fb ok" id="shareFb"></div>
+  <div class="credit" id="winCredit"></div>
+</div>
+<div class="next">New puzzle every 24 hours<b id="countdown">--:--:--</b></div>
+<div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Each tile shows its number until it reaches its home square, then it flips over to show its piece of a hidden photo. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus.</div>
+<footer>🧠 A Flippin' Mind game by Adrian Loepp<br>More: <a href="https://workwithadrian.github.io/history-mystery/">History Mystery</a> · <a href="https://workwithadrian.github.io/five-still-alive/">Five That Are Still Alive</a><br>Photos are public domain, via Wikimedia Commons. Credit shown after each puzzle.</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var PUZZLES=[{"date": "2026-11-28", "img": "img/p1128.b64", "s": "eyJhbnN3ZXIiOiAiQWJyYWhhbSBMaW5jb2xuIiwgImFsaWFzZXMiOiBbImFicmFoYW0gbGluY29sbiIsICJhYmUgbGluY29sbiIsICJsaW5jb2xuIiwgImhvbmVzdCBhYmUiLCAicHJlc2lkZW50IGxpbmNvbG4iLCAicHJlc2lkZW50IGFicmFoYW0gbGluY29sbiIsICJhIGxpbmNvbG4iXSwgImhpbnQiOiAiSGUgd29ya2VkIGluIHRoZSBXaGl0ZSBIb3VzZS4iLCAiZmFjdCI6ICJMaW5jb2xuIGlzIHRoZSBvbmx5IFUuUy4gcHJlc2lkZW50IHRvIGhvbGQgYSBwYXRlbnQ6IE5vLiA2LDQ2OSAoMTg0OSksIGEgZGV2aWNlIGZvciBsaWZ0aW5nIGJvYXRzIG92ZXIgc2hvYWxzLiBUaGlzIHBvcnRyYWl0IHdhcyB0YWtlbiAxMSBkYXlzIGJlZm9yZSB0aGUgR2V0dHlzYnVyZyBBZGRyZXNzLiIsICJjcmVkaXQiOiAiQWxleGFuZGVyIEdhcmRuZXIsIDggTm92ZW1iZXIgMTg2My4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpBYnJhaGFtX0xpbmNvbG5fTy03N19tYXR0ZV9jb2xsb2Rpb25fcHJpbnQuanBnIn0="}, {"date": "2026-11-29", "img": "img/p1129.b64", "s": "eyJhbnN3ZXIiOiAiQWxiZXJ0IEVpbnN0ZWluIiwgImFsaWFzZXMiOiBbImFsYmVydCBlaW5zdGVpbiIsICJlaW5zdGVpbiIsICJwcm9mZXNzb3IgZWluc3RlaW4iLCAiZHIgZWluc3RlaW4iLCAiZHIgYWxiZXJ0IGVpbnN0ZWluIiwgImEgZWluc3RlaW4iXSwgImhpbnQiOiAiRmFtb3VzIGZvciBhIHZlcnkgc2hvcnQgZXF1YXRpb24uIiwgImZhY3QiOiAiRWluc3RlaW4ncyAxOTIxIE5vYmVsIFByaXplIGluIFBoeXNpY3Mgd2FzIGZvciBleHBsYWluaW5nIHRoZSBwaG90b2VsZWN0cmljIGVmZmVjdCwgbm90IGZvciByZWxhdGl2aXR5LiBUaGlzIHBob3RvIHdhcyB0YWtlbiBkdXJpbmcgYSBsZWN0dXJlIGluIFZpZW5uYSB0aGF0IHNhbWUgeWVhci4iLCAiY3JlZGl0IjogIkZlcmRpbmFuZCBTY2htdXR6ZXIsIDE5MjEgKHJlc3RvcmF0aW9uKS4gUHVibGljIGRvbWFpbiAoUEQtQXVzdHJpYSAvIFBELVVTLWV4cGlyZWQpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6RWluc3RlaW5fMTkyMV9ieV9GX1NjaG11dHplcl8tX3Jlc3RvcmF0aW9uLmpwZyJ9"}, {"date": "2026-11-30", "img": "img/p1130.b64", "s": "eyJhbnN3ZXIiOiAiQW1lbGlhIEVhcmhhcnQiLCAiYWxpYXNlcyI6IFsiYW1lbGlhIGVhcmhhcnQiLCAiZWFyaGFydCIsICJhbWVsaWEiLCAiYW1lbGlhIG1hcnkgZWFyaGFydCIsICJsYWR5IGxpbmR5Il0sICJoaW50IjogIlNoZSB0b29rIHRvIHRoZSBza2llcy4iLCAiZmFjdCI6ICJJbiAxOTMyIEVhcmhhcnQgYmVjYW1lIHRoZSBmaXJzdCB3b21hbiB0byBmbHkgc29sbyBub25zdG9wIGFjcm9zcyB0aGUgQXRsYW50aWMuIFRoaXMgcGhvdG8sIHRha2VuIGluIE1hcmNoIDE5MzcgdW5kZXIgaGVyIExvY2toZWVkIEVsZWN0cmEsIGNhbWUganVzdCBtb250aHMgYmVmb3JlIHNoZSB2YW5pc2hlZCBvdmVyIHRoZSBQYWNpZmljLiIsICJjcmVkaXQiOiAiVW5kZXJ3b29kICYgVW5kZXJ3b29kLCBNYXJjaCAxOTM3IChjcm9wcGVkKS4gUHVibGljIGRvbWFpbiAoUEQtVVMtbm8gbm90aWNlKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOkFtZWxpYV9FYXJoYXJ0X3N0YW5kaW5nX3VuZGVyX25vc2Vfb2ZfaGVyX0xvY2toZWVkX01vZGVsXzEwLUVfRWxlY3RyYSxfc21hbGxfKGNyb3BwZWQpLmpwZyJ9"}];
+var N=4, LINK="https://workwithadrian.github.io/flip-fifteen/";
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dec(s){var b=atob(s);try{return JSON.parse(decodeURIComponent(escape(b)));}catch(e){return JSON.parse(b);}}
+function pad(n){return (n<10?"0":"")+n;}
+function localKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function pickPuzzle(key){
+  var list=PUZZLES.slice().sort(function(a,b){return a.date<b.date?-1:1;});
+  var best=null;
+  for(var i=0;i<list.length;i++){if(list[i].date<=key)best=list[i];}
+  if(!best)best=list[0];
+  return best;
+}
+// seeded PRNG
+function hashStr(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function solved(){var b=[];for(var i=0;i<16;i++)b.push(i<15?i+1:0);return b;}
+function neighbors(i){var r=Math.floor(i/N),c=i%N,o=[];if(r>0)o.push(i-N);if(r<N-1)o.push(i+N);if(c>0)o.push(i-1);if(c<N-1)o.push(i+1);return o;}
+function homeCount(b){var n=0;for(var i=0;i<16;i++)if(b[i]!==0&&b[i]===i+1)n++;return n;}
+function scramble(seedStr,steps){
+  var rnd=mulberry(hashStr("flip15|"+seedStr));
+  for(var attempt=0;attempt<50;attempt++){
+    var b=solved(),blank=15,prev=-1;
+    for(var s=0;s<steps;s++){
+      var opts=neighbors(blank).filter(function(o){return o!==prev;});
+      var pick=opts[Math.floor(rnd()*opts.length)];
+      b[blank]=b[pick];b[pick]=0;prev=blank;blank=pick;
+    }
+    if(homeCount(b)===0)return b;
+  }
+  return b;
+}
+function isSolvable(b){ // 4x4: (inversions + row of blank from bottom (1-based)) is odd
+  var arr=b.filter(function(v){return v!==0;}),inv=0;
+  for(var i=0;i<arr.length;i++)for(var j=i+1;j<arr.length;j++)if(arr[i]>arr[j])inv++;
+  var rowFromBottom=N-Math.floor(b.indexOf(0)/N);
+  return (inv+rowFromBottom)%2===1;
+}
+function norm(s){
+  s=(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  s=s.replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/^(it s |its |it is |is it |the |mr |mrs |ms |miss |dr |sir |president |pres )+/,"");
+  return s.trim();
+}
+function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i];}for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}
+function matches(guess,aliases){
+  var g=norm(guess);if(!g)return false;
+  var gs=g.replace(/ /g,"");
+  for(var i=0;i<aliases.length;i++){
+    var a=norm(aliases[i]),as=a.replace(/ /g,"");
+    if(g===a||gs===as)return true;
+    var tol=as.length>=10?2:(as.length>=6?1:0);
+    if(tol&&lev(gs,as)<=tol)return true;
+  }
+  return false;
+}
+// scoring
+var WRONG=100,HINT=50;
+function guessPoints(revealed){return 100+60*(15-revealed);}
+function moveBonus(moves){return Math.max(0,150-moves);}
+function totalScore(st){
+  if(st.gaveUp)return 0;
+  return Math.max(0,guessPoints(st.revealedAtGuess)+moveBonus(st.movesAtGuess)-WRONG*st.wrong.length-(st.hint?HINT:0));
+}
+
+var el=function(id){return document.getElementById(id);};
+var boardEl=el("board"),tiles={},cur,secret,st,dateKey,storeKey;
+
+function newState(){return {board:scramble(cur.date,160),moves:0,wrong:[],hint:false,done:false,gaveUp:false,revealedAtGuess:0,movesAtGuess:0,homeAtGuess:[]};}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(st));}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(storeKey)||"null");if(s&&s.board&&s.board.length===16)return s;}catch(e){}return null;}
+
+function buildTiles(){
+  Array.prototype.slice.call(boardEl.querySelectorAll(".tile")).forEach(function(t){t.remove();});
+  tiles={};
+  for(var v=1;v<=15;v++){
+    var hr=Math.floor((v-1)/N),hc=(v-1)%N;
+    var t=document.createElement("div");t.className="tile";t.dataset.v=v;
+    var red=((hr+hc)%2===0);
+    t.innerHTML='<div class="inner"><div class="face front '+(red?"red":"white")+'">'+v+'</div><div class="face back" style="background-position:'+(hc*100/3)+'% '+(hr*100/3)+'%"><i>'+v+'</i></div></div>';
+    t.addEventListener("click",onTileClick);
+    boardEl.appendChild(t);tiles[v]=t;
+  }
+  loadImg(cur);
+}
+var imgCache={},imgUrl=null;
+function applyImg(u){imgUrl=u;var css="url("+u+")";Array.prototype.forEach.call(boardEl.querySelectorAll(".back"),function(b){b.style.backgroundImage=css;});el("full").style.backgroundImage=css;}
+// photos ship as base64 text (the deploy path only takes text files); decode to a blob URL
+function loadImg(pz){
+  if(imgCache[pz.img]){applyImg(imgCache[pz.img]);return;}
+  imgUrl=null;
+  var x=new XMLHttpRequest();x.open("GET",pz.img,true);
+  x.onload=function(){if(x.status&&x.status!==200)return;var bin=atob(x.responseText.trim()),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    var u=URL.createObjectURL(new Blob([a],{type:"image/jpeg"}));imgCache[pz.img]=u;if(cur===pz)applyImg(u);};
+  x.send();
+}
+function render(){
+  var b=st.board;
+  for(var i=0;i<16;i++){var v=b[i];if(!v)continue;var t=tiles[v];var r=Math.floor(i/N),c=i%N;
+    t.style.transform="translate("+(c*100)+"%,"+(r*100)+"%)";t.dataset.pos=i;
+    t.classList.toggle("home",v===i+1||st.done);}
+  var h=homeCount(b);
+  el("sMoves").textContent=st.moves;
+  el("sRevealed").textContent=(st.done?st.revealedAtGuess:h)+"/15";
+  el("sPts").textContent=st.done?"—":guessPoints(h);
+  boardEl.parentNode.classList.toggle("won",st.done);
+  el("wrongs").textContent=st.wrong.length?("Not: "+st.wrong.join(", ")+"  (−"+(WRONG*st.wrong.length)+")"):"";
+  el("hintText").textContent=st.hint?("Hint: "+secret.hint):"";
+  el("hintBtn").style.display=(st.hint||st.done)?"none":"";
+  el("guessBox").style.display=st.done?"none":"";
+  if(st.done)showWin();else el("win").classList.remove("show");
+}
+function tryMove(i){
+  if(st.done)return false;
+  var b=st.board,blank=b.indexOf(0);
+  if(i<0||i>15||i===blank)return false;
+  var r=Math.floor(i/N),c=i%N,br=Math.floor(blank/N),bc=blank%N;
+  if(r!==br&&c!==bc)return false;
+  // slide the line of tiles between i and blank toward the blank
+  var step=r===br?(c<bc?-1:1):(r<br?-N:N);
+  var p=blank;
+  while(p!==i){var q=p+step;b[p]=b[q];b[q]=0;p=q;st.moves++;}
+  save();render();return true;
+}
+function onTileClick(e){if(suppressClick)return;var pos=+this.dataset.pos;tryMove(pos);}
+// direction: tile moves in this direction into the blank
+function moveDir(dir){
+  var blank=st.board.indexOf(0),r=Math.floor(blank/N),c=blank%N,src=-1;
+  if(dir==="left"&&c<N-1)src=blank+1;
+  if(dir==="right"&&c>0)src=blank-1;
+  if(dir==="up"&&r<N-1)src=blank+N;
+  if(dir==="down"&&r>0)src=blank-N;
+  return src>=0?tryMove(src):false;
+}
+document.addEventListener("keydown",function(e){
+  if(document.activeElement&&document.activeElement.tagName==="INPUT")return;
+  var m={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];
+  if(m){e.preventDefault();moveDir(m);}
+});
+var tsX=0,tsY=0,suppressClick=false;
+boardEl.addEventListener("touchstart",function(e){var t=e.changedTouches[0];tsX=t.clientX;tsY=t.clientY;suppressClick=false;},{passive:true});
+boardEl.addEventListener("touchend",function(e){
+  var t=e.changedTouches[0],dx=t.clientX-tsX,dy=t.clientY-tsY;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+  suppressClick=true;setTimeout(function(){suppressClick=false;},350);
+  if(Math.abs(dx)>Math.abs(dy))moveDir(dx<0?"left":"right");else moveDir(dy<0?"up":"down");
+},{passive:true});
+
+function doGuess(text){
+  if(st.done)return null;
+  text=(text||"").trim();if(!text)return null;
+  var fb=el("fb");
+  if(matches(text,secret.aliases)){
+    st.revealedAtGuess=homeCount(st.board);st.movesAtGuess=st.moves;
+    st.homeAtGuess=st.board.map(function(v,i){return v!==0&&v===i+1;});
+    st.done=true;save();fb.textContent="";render();
+    setTimeout(function(){el("win").scrollIntoView({behavior:"smooth",block:"start"});},350);
+    return true;
+  }
+  var shown=text.slice(0,40);
+  if(st.wrong.map(norm).indexOf(norm(shown))<0){st.wrong.push(shown);}
+  fb.className="fb bad";fb.textContent="Nope, not "+shown+". Keep sliding!";
+  save();render();return false;
+}
+el("guessBtn").addEventListener("click",function(){var r=doGuess(el("guessIn").value);if(r!==null)el("guessIn").value="";});
+el("guessIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();el("guessBtn").click();}});
+el("hintBtn").addEventListener("click",function(){if(st.done)return;st.hint=true;save();render();});
+el("giveBtn").addEventListener("click",function(){
+  if(st.done)return;if(!window.__ffNoConfirm&&!confirm("Give up and see who it is? Your score will be 0."))return;
+  st.gaveUp=true;st.revealedAtGuess=homeCount(st.board);st.movesAtGuess=st.moves;st.homeAtGuess=st.board.map(function(v,i){return v!==0&&v===i+1;});st.done=true;save();render();
+});
+
+function prettyDate(k){var p=k.split("-");return MONTHS[+p[1]-1]+" "+(+p[2]);}
+function shortDate(k){var p=k.split("-");return MON[+p[1]-1]+" "+(+p[2]);}
+function shareText(){
+  var grid="",i;
+  // 4x4 map of what was showing at the guess: 🟨 flipped, 🟥/⬜ still a number, ⬛ the gap
+  var b=st.board;
+  for(i=0;i<16;i++){
+    var r=Math.floor(i/N),c=i%N;
+    if(i===15&&!st.homeAtGuess[i])grid+="⬛";
+    else grid+=st.homeAtGuess[i]?"🟨":(((r+c)%2===0)?"🟥":"⬜");
+    if(c===N-1&&i<15)grid+="\n";
+  }
+  var head="Flip Fifteen 🧩 "+shortDate(cur.date);
+  var line=st.gaveUp?"🏳️ Gave up after "+st.movesAtGuess+" moves":("Guessed it with "+st.revealedAtGuess+"/15 tiles flipped"+(st.wrong.length?" · "+"❌".repeat(st.wrong.length)+"✅":" · ✅ first try"));
+  var sc=st.gaveUp?"":"Score "+totalScore(st)+" · "+st.movesAtGuess+" moves"+(st.hint?" · 💡":"")+"\n";
+  return head+"\n"+line+"\n"+sc+grid+"\nCan you guess who's hiding? "+LINK;
+}
+function showWin(){
+  var w=el("win");w.classList.add("show");
+  el("winK").textContent=st.gaveUp?"It was":"You got it!";
+  el("winName").textContent=secret.answer;
+  el("winScore").textContent=totalScore(st);
+  var parts=[];
+  if(st.gaveUp)parts.push("Gave up: no points this time");
+  else{parts.push("Guess with "+st.revealedAtGuess+"/15 flipped: +"+guessPoints(st.revealedAtGuess));
+    parts.push("Move bonus ("+st.movesAtGuess+" moves): +"+moveBonus(st.movesAtGuess));
+    if(st.wrong.length)parts.push(st.wrong.length+" wrong guess"+(st.wrong.length>1?"es":"")+": −"+WRONG*st.wrong.length);
+    if(st.hint)parts.push("Hint: −"+HINT);}
+  el("winBreak").innerHTML=parts.join("<br>");
+  el("winFact").textContent=secret.fact;
+  el("shareText").textContent=shareText();
+  el("winCredit").innerHTML='Photo: '+secret.credit.replace(/&/g,"&amp;").replace(/</g,"&lt;")+' <a href="'+secret.source+'" target="_blank" rel="noopener">Source</a>';
+}
+el("shareBtn").addEventListener("click",function(){
+  var t=shareText(),fb=el("shareFb");
+  if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){fb.textContent="Copied! Paste it anywhere.";},function(){fb.textContent="Select the text above to copy it.";});}
+  else fb.textContent="Select the text above to copy it.";
+});
+
+var fakeNow=null,pinned=false;
+function now(){return fakeNow?new Date(fakeNow):new Date();}
+function tick(){
+  var n=now(),next=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0,0),ms=next-n;
+  var s=Math.max(0,Math.floor(ms/1000));
+  el("countdown").textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);
+  if(localKey(n)!==dateKey&&!fakeNow&&!pinned)start(localKey(n));
+}
+function start(key){
+  dateKey=key;cur=pickPuzzle(key);secret=dec(cur.s);
+  storeKey="flip15:"+cur.date;
+  st=load()||newState();
+  el("dateLabel").textContent=prettyDate(cur.date);
+  el("fallback").style.display=cur.date!==key?"block":"none";
+  document.title="Flip Fifteen · "+shortDate(cur.date)+" · Flippin' Mind";
+  el("fb").textContent="";el("shareFb").textContent="";
+  buildTiles();render();
+}
+start(localKey(now()));
+tick();setInterval(tick,1000);
+
+window.__ff={
+  board:function(){return st.board.slice();},
+  state:function(){return JSON.parse(JSON.stringify(st));},
+  puzzleDate:function(){return cur.date;},
+  setDate:function(k,keep){pinned=true;if(!keep)try{localStorage.removeItem("flip15:"+pickPuzzle(k).date);}catch(e){}start(k);},
+  setNow:function(iso){fakeNow=iso;pinned=false;tick();if(iso)start(localKey(now()));},
+  setBoard:function(b){st.board=b.slice();st.done=false;save();render();},
+  reset:function(){try{localStorage.removeItem(storeKey);}catch(e){}st=newState();save();render();},
+  tryMove:tryMove,moveDir:moveDir,guess:doGuess,score:function(){return totalScore(st);},
+  guessPoints:guessPoints,moveBonus:moveBonus,matches:function(g){return matches(g,secret.aliases);},
+  isSolvable:isSolvable,scramble:scramble,homeCount:homeCount,shareText:shareText,
+  dates:function(){return PUZZLES.map(function(p){return p.date;});},
+  answer:function(){return secret.answer;},imgUrl:function(){return imgUrl;}
+};
+})();
+</script>
+</body>
+</html>
