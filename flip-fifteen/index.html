@@ -55,7 +55,9 @@ button{font:inherit;cursor:pointer;border:0;border-radius:9px}
 .fb{min-height:18px;font-size:14px;margin-top:6px}
 .fb.bad{color:var(--bad)}.fb.ok{color:var(--ok)}
 .wrongs{font-size:13px;color:var(--muted);margin-top:2px}
-.hinttext{font-size:14px;color:var(--gold);margin-top:4px}
+.hinttext{font-size:14px;color:var(--text);margin-top:8px;line-height:1.4}
+.hinttext:not(:empty){background:#120f0d;border:1px dashed var(--gold2);border-radius:9px;padding:8px 10px}
+.hinttext b{color:var(--gold)}
 .win{display:none;margin-top:12px;background:linear-gradient(180deg,#2a221c,#1c1714);border:1px solid var(--gold2);border-radius:14px;padding:14px;text-align:center}
 .win.show{display:block}
 .win h2{margin:0;font-family:Georgia,serif;font-size:26px;color:#fff}
@@ -97,7 +99,7 @@ footer a{color:var(--gold)}
   <div class="fb" id="fb"></div>
   <div class="wrongs" id="wrongs"></div>
   <div class="hinttext" id="hintText"></div>
-  <div class="links"><button class="link" id="hintBtn">Need a hint? (−50)</button><button class="link" id="giveBtn">Give up</button></div>
+  <div class="links"><button class="link" id="hintBtn">🔎 Obscure clue (−50)</button><button class="link" id="giveBtn">Give up</button></div>
 </div>
 <div class="win" id="win">
   <div class="k" id="winK">You got it</div>
@@ -111,13 +113,13 @@ footer a{color:var(--gold)}
   <div class="credit" id="winCredit"></div>
 </div>
 <div class="next">New puzzle every 24 hours<b id="countdown">--:--:--</b></div>
-<div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Tiles flip in order: tile 1 shows its piece of a hidden photo once it's home, then 2 once 1 and 2 are both home, and so on. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus.</div>
+<div class="rules"><b>How to play.</b> It's the classic 15 puzzle. Tiles flip in order: tile 1 shows its piece of a hidden photo once it's home, then 2 once 1 and 2 are both home, and so on. Guess the person any time. <b>Fewer pieces showing = more points</b> (up to 1,000). Wrong guesses cost 100. Fewer moves earns a small bonus. Stuck? One obscure clue is available for 50 points.</div>
 <footer>🧠 A Flippin' Mind game by Adrian Loepp<br>More: <a href="https://workwithadrian.github.io/history-mystery/">History Mystery</a> · <a href="https://workwithadrian.github.io/five-still-alive/">Five That Are Still Alive</a><br>Photos are public domain, via Wikimedia Commons. Credit shown after each puzzle.</footer>
 </div>
 <script>
 (function(){
 "use strict";
-var PUZZLES=[{"date": "2026-11-28", "img": "img/p1128.b64", "s": "eyJhbnN3ZXIiOiAiQWJyYWhhbSBMaW5jb2xuIiwgImFsaWFzZXMiOiBbImFicmFoYW0gbGluY29sbiIsICJhYmUgbGluY29sbiIsICJsaW5jb2xuIiwgImhvbmVzdCBhYmUiLCAicHJlc2lkZW50IGxpbmNvbG4iLCAicHJlc2lkZW50IGFicmFoYW0gbGluY29sbiIsICJhIGxpbmNvbG4iXSwgImhpbnQiOiAiSGUgd29ya2VkIGluIHRoZSBXaGl0ZSBIb3VzZS4iLCAiZmFjdCI6ICJMaW5jb2xuIGlzIHRoZSBvbmx5IFUuUy4gcHJlc2lkZW50IHRvIGhvbGQgYSBwYXRlbnQ6IE5vLiA2LDQ2OSAoMTg0OSksIGEgZGV2aWNlIGZvciBsaWZ0aW5nIGJvYXRzIG92ZXIgc2hvYWxzLiBUaGlzIHBvcnRyYWl0IHdhcyB0YWtlbiAxMSBkYXlzIGJlZm9yZSB0aGUgR2V0dHlzYnVyZyBBZGRyZXNzLiIsICJjcmVkaXQiOiAiQWxleGFuZGVyIEdhcmRuZXIsIDggTm92ZW1iZXIgMTg2My4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpBYnJhaGFtX0xpbmNvbG5fTy03N19tYXR0ZV9jb2xsb2Rpb25fcHJpbnQuanBnIn0="}, {"date": "2026-11-29", "img": "img/p1129.b64", "s": "eyJhbnN3ZXIiOiAiQWxiZXJ0IEVpbnN0ZWluIiwgImFsaWFzZXMiOiBbImFsYmVydCBlaW5zdGVpbiIsICJlaW5zdGVpbiIsICJwcm9mZXNzb3IgZWluc3RlaW4iLCAiZHIgZWluc3RlaW4iLCAiZHIgYWxiZXJ0IGVpbnN0ZWluIiwgImEgZWluc3RlaW4iXSwgImhpbnQiOiAiRmFtb3VzIGZvciBhIHZlcnkgc2hvcnQgZXF1YXRpb24uIiwgImZhY3QiOiAiRWluc3RlaW4ncyAxOTIxIE5vYmVsIFByaXplIGluIFBoeXNpY3Mgd2FzIGZvciBleHBsYWluaW5nIHRoZSBwaG90b2VsZWN0cmljIGVmZmVjdCwgbm90IGZvciByZWxhdGl2aXR5LiBUaGlzIHBob3RvIHdhcyB0YWtlbiBkdXJpbmcgYSBsZWN0dXJlIGluIFZpZW5uYSB0aGF0IHNhbWUgeWVhci4iLCAiY3JlZGl0IjogIkZlcmRpbmFuZCBTY2htdXR6ZXIsIDE5MjEgKHJlc3RvcmF0aW9uKS4gUHVibGljIGRvbWFpbiAoUEQtQXVzdHJpYSAvIFBELVVTLWV4cGlyZWQpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6RWluc3RlaW5fMTkyMV9ieV9GX1NjaG11dHplcl8tX3Jlc3RvcmF0aW9uLmpwZyJ9"}, {"date": "2026-11-30", "img": "img/p1130.b64", "s": "eyJhbnN3ZXIiOiAiQW1lbGlhIEVhcmhhcnQiLCAiYWxpYXNlcyI6IFsiYW1lbGlhIGVhcmhhcnQiLCAiZWFyaGFydCIsICJhbWVsaWEiLCAiYW1lbGlhIG1hcnkgZWFyaGFydCIsICJsYWR5IGxpbmR5Il0sICJoaW50IjogIlNoZSB0b29rIHRvIHRoZSBza2llcy4iLCAiZmFjdCI6ICJJbiAxOTMyIEVhcmhhcnQgYmVjYW1lIHRoZSBmaXJzdCB3b21hbiB0byBmbHkgc29sbyBub25zdG9wIGFjcm9zcyB0aGUgQXRsYW50aWMuIFRoaXMgcGhvdG8sIHRha2VuIGluIE1hcmNoIDE5MzcgdW5kZXIgaGVyIExvY2toZWVkIEVsZWN0cmEsIGNhbWUganVzdCBtb250aHMgYmVmb3JlIHNoZSB2YW5pc2hlZCBvdmVyIHRoZSBQYWNpZmljLiIsICJjcmVkaXQiOiAiVW5kZXJ3b29kICYgVW5kZXJ3b29kLCBNYXJjaCAxOTM3IChjcm9wcGVkKS4gUHVibGljIGRvbWFpbiAoUEQtVVMtbm8gbm90aWNlKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOkFtZWxpYV9FYXJoYXJ0X3N0YW5kaW5nX3VuZGVyX25vc2Vfb2ZfaGVyX0xvY2toZWVkX01vZGVsXzEwLUVfRWxlY3RyYSxfc21hbGxfKGNyb3BwZWQpLmpwZyJ9"}];
+var PUZZLES=[{"date": "2026-11-28", "img": "img/p1128.b64", "s": "eyJhbnN3ZXIiOiAiQWJyYWhhbSBMaW5jb2xuIiwgImFsaWFzZXMiOiBbImFicmFoYW0gbGluY29sbiIsICJhYmUgbGluY29sbiIsICJsaW5jb2xuIiwgImhvbmVzdCBhYmUiLCAicHJlc2lkZW50IGxpbmNvbG4iLCAicHJlc2lkZW50IGFicmFoYW0gbGluY29sbiIsICJhIGxpbmNvbG4iXSwgImNsdWUiOiAiSG9sZHMgVS5TLiBQYXRlbnQgTm8uIDYsNDY5LCBmb3IgYSBkZXZpY2UgdGhhdCBsaWZ0cyBib2F0cyBvdmVyIHJpdmVyIHNob2Fscy4iLCAiZmFjdCI6ICJBcyBhIHlvdW5nIG1hbiBpbiBOZXcgU2FsZW0sIElsbGlub2lzLCBMaW5jb2xuIG1hZGUgaGlzIG5hbWUgYnkgd2lubmluZyBhIHdyZXN0bGluZyBtYXRjaCBhZ2FpbnN0IHRoZSBsZWFkZXIgb2YgYSByb3VnaCBnYW5nIGNhbGxlZCB0aGUgQ2xhcnkncyBHcm92ZSBib3lzLiBUaGlzIHBvcnRyYWl0IHdhcyB0YWtlbiAxMSBkYXlzIGJlZm9yZSB0aGUgR2V0dHlzYnVyZyBBZGRyZXNzLiIsICJjcmVkaXQiOiAiQWxleGFuZGVyIEdhcmRuZXIsIDggTm92ZW1iZXIgMTg2My4gUHVibGljIGRvbWFpbiAoUEQtb2xkIC8gUEQtVVMtZXhwaXJlZCksIHZpYSBXaWtpbWVkaWEgQ29tbW9ucy4iLCAic291cmNlIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpBYnJhaGFtX0xpbmNvbG5fTy03N19tYXR0ZV9jb2xsb2Rpb25fcHJpbnQuanBnIn0="}, {"date": "2026-11-29", "img": "img/p1129.b64", "s": "eyJhbnN3ZXIiOiAiQWxiZXJ0IEVpbnN0ZWluIiwgImFsaWFzZXMiOiBbImFsYmVydCBlaW5zdGVpbiIsICJlaW5zdGVpbiIsICJwcm9mZXNzb3IgZWluc3RlaW4iLCAiZHIgZWluc3RlaW4iLCAiZHIgYWxiZXJ0IGVpbnN0ZWluIiwgImEgZWluc3RlaW4iXSwgImNsdWUiOiAiQ28taW52ZW50ZWQsIHdpdGggYSBmb3JtZXIgc3R1ZGVudCwgYSByZWZyaWdlcmF0b3IgdGhhdCBoYXMgbm8gbW92aW5nIHBhcnRzLiIsICJmYWN0IjogIkVpbnN0ZWluJ3MgMTkyMSBOb2JlbCBQcml6ZSBpbiBQaHlzaWNzIHdhcyBmb3IgZXhwbGFpbmluZyB0aGUgcGhvdG9lbGVjdHJpYyBlZmZlY3QsIG5vdCBmb3IgcmVsYXRpdml0eS4gVGhpcyBwaG90byB3YXMgdGFrZW4gZHVyaW5nIGEgbGVjdHVyZSBpbiBWaWVubmEgdGhhdCBzYW1lIHllYXIuIiwgImNyZWRpdCI6ICJGZXJkaW5hbmQgU2NobXV0emVyLCAxOTIxIChyZXN0b3JhdGlvbikuIFB1YmxpYyBkb21haW4gKFBELUF1c3RyaWEgLyBQRC1VUy1leHBpcmVkKSwgdmlhIFdpa2ltZWRpYSBDb21tb25zLiIsICJzb3VyY2UiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOkVpbnN0ZWluXzE5MjFfYnlfRl9TY2htdXR6ZXJfLV9yZXN0b3JhdGlvbi5qcGcifQ=="}, {"date": "2026-11-30", "img": "img/p1130.b64", "s": "eyJhbnN3ZXIiOiAiQW1lbGlhIEVhcmhhcnQiLCAiYWxpYXNlcyI6IFsiYW1lbGlhIGVhcmhhcnQiLCAiZWFyaGFydCIsICJhbWVsaWEiLCAiYW1lbGlhIG1hcnkgZWFyaGFydCIsICJsYWR5IGxpbmR5Il0sICJjbHVlIjogIk9uY2Ugd29ya2VkIGFzIGEgUmVkIENyb3NzIG51cnNlJ3MgYWlkZSBhdCBhIG1pbGl0YXJ5IGhvc3BpdGFsIGluIFRvcm9udG8sIGFuZCBsYXRlciBzb2xkIGhlciBvd24gbGluZSBvZiBjbG90aGVzLiIsICJmYWN0IjogIkluIDE5MzIgRWFyaGFydCBiZWNhbWUgdGhlIGZpcnN0IHdvbWFuIHRvIGZseSBzb2xvIG5vbnN0b3AgYWNyb3NzIHRoZSBBdGxhbnRpYy4gVGhpcyBwaG90bywgdGFrZW4gaW4gTWFyY2ggMTkzNyB1bmRlciBoZXIgTG9ja2hlZWQgRWxlY3RyYSwgY2FtZSBqdXN0IG1vbnRocyBiZWZvcmUgc2hlIHZhbmlzaGVkIG92ZXIgdGhlIFBhY2lmaWMuIiwgImNyZWRpdCI6ICJVbmRlcndvb2QgJiBVbmRlcndvb2QsIE1hcmNoIDE5MzcgKGNyb3BwZWQpLiBQdWJsaWMgZG9tYWluIChQRC1VUy1ubyBub3RpY2UpLCB2aWEgV2lraW1lZGlhIENvbW1vbnMuIiwgInNvdXJjZSI6ICJodHRwczovL2NvbW1vbnMud2lraW1lZGlhLm9yZy93aWtpL0ZpbGU6QW1lbGlhX0VhcmhhcnRfc3RhbmRpbmdfdW5kZXJfbm9zZV9vZl9oZXJfTG9ja2hlZWRfTW9kZWxfMTAtRV9FbGVjdHJhLF9zbWFsbF8oY3JvcHBlZCkuanBnIn0="}];
 var N=4, LINK="https://workwithadrian.github.io/flip-fifteen/";
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -227,7 +229,7 @@ function render(){
   el("sPts").textContent=st.done?"—":guessPoints(h);
   boardEl.parentNode.classList.toggle("won",st.done);
   el("wrongs").textContent=st.wrong.length?("Not: "+st.wrong.join(", ")+"  (−"+(WRONG*st.wrong.length)+")"):"";
-  el("hintText").textContent=st.hint?("Hint: "+secret.hint):"";
+  var ht=el("hintText");ht.textContent="";if(st.hint){var hb=document.createElement("b");hb.textContent="🔎 Obscure clue: ";ht.appendChild(hb);ht.appendChild(document.createTextNode(secret.clue));}
   el("hintBtn").style.display=(st.hint||st.done)?"none":"";
   el("guessBox").style.display=st.done?"none":"";
   if(st.done)showWin();else el("win").classList.remove("show");
@@ -306,8 +308,9 @@ function shareText(){
   }
   var head="Flip Fifteen 🧩 "+shortDate(cur.date);
   var line=st.gaveUp?"🏳️ Gave up after "+st.movesAtGuess+" moves":("Guessed it with "+st.revealedAtGuess+"/15 tiles flipped"+(st.wrong.length?" · "+"❌".repeat(st.wrong.length)+"✅":" · ✅ first try"));
-  var sc=st.gaveUp?"":"Score "+totalScore(st)+" · "+st.movesAtGuess+" moves"+(st.hint?" · 💡":"")+"\n";
-  return head+"\n"+line+"\n"+sc+grid+"\nCan you guess who's hiding? "+LINK;
+  var sc=st.gaveUp?"":"Score "+totalScore(st)+" · "+st.movesAtGuess+" moves"+"\n";
+  var cl=st.hint?"🔎 Used the obscure clue\n":"";
+  return head+"\n"+line+"\n"+sc+cl+grid+"\nCan you guess who's hiding? "+LINK;
 }
 function showWin(){
   var w=el("win");w.classList.add("show");
@@ -319,7 +322,7 @@ function showWin(){
   else{parts.push("Guess with "+st.revealedAtGuess+"/15 flipped: +"+guessPoints(st.revealedAtGuess));
     parts.push("Move bonus ("+st.movesAtGuess+" moves): +"+moveBonus(st.movesAtGuess));
     if(st.wrong.length)parts.push(st.wrong.length+" wrong guess"+(st.wrong.length>1?"es":"")+": −"+WRONG*st.wrong.length);
-    if(st.hint)parts.push("Hint: −"+HINT);}
+    if(st.hint)parts.push("Obscure clue: −"+HINT);}
   el("winBreak").innerHTML=parts.join("<br>");
   el("winFact").textContent=secret.fact;
   el("shareText").textContent=shareText();
