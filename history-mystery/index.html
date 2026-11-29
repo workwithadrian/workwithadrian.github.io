@@ -29,6 +29,13 @@ body{min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,#3a2a78
 .brand .logo b{color:var(--ink)}
 .brand a{color:var(--mut);font-size:12px;text-decoration:none}
 h1{font-size:28px;line-height:1.05;margin:14px 0 6px;font-weight:900}
+
+.gamelogo{text-align:center;font-size:15px;font-weight:900;letter-spacing:.4px;margin:6px 0 8px}
+.gamelogo span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.otd{font-size:38px;line-height:1;margin:2px 0 0;font-weight:900;text-align:center;letter-spacing:.6px}
+.otd-date{margin:6px 0 12px;text-align:center;font-size:28px;font-weight:800;color:var(--gold);letter-spacing:.3px;line-height:1.15}
+#game .sub{margin:10px 0 0;font-size:13.5px}
+
 h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);margin:0 0 14px;font-size:15px;line-height:1.35}
 .top{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
@@ -151,14 +158,16 @@ a.btn{box-sizing:border-box}
   <p class="credit">Made by Adrian Loepp · Flippin' Mind</p>
 
   <section id="game">
-    <h1>History <span>Mystery</span></h1>
-    <p class="sub" id="sub">Put 5 things that happened <b>on this day</b> in order, <b>oldest to newest</b>. You get <b>3 rounds</b>. Greens lock, reds move. No years until you finish.</p>
-    <div class="stkbar"><div class="stkl" id="stkl"></div><div class="stks" id="stks"></div></div>
-    <div class="hint" id="hint"></div>
-    <div class="guesses" id="guesses" hidden></div>
+    <div class="gamelogo">History <span>Mystery</span></div>
+    <h1 class="otd" id="otd">ON THIS DAY...</h1>
+    <p class="otd-date" id="otdDate"></p>
     <div class="edge"><span>▲ OLDEST</span><span id="cnt">5 events</span></div>
     <div id="list"></div>
     <div class="edge"><span>▼ NEWEST</span><span></span></div>
+    <div class="stkbar"><div class="stkl" id="stkl"></div><div class="stks" id="stks"></div></div>
+    <div class="hint" id="hint"></div>
+    <div class="guesses" id="guesses" hidden></div>
+    <p class="sub" id="sub">Put them in order, <b>oldest to newest</b>. You get <b>3 rounds</b>. Greens lock, reds move. No years until you finish.</p>
     <button class="btn" id="lock">Lock it in 🔒</button>
     <a class="btn follow" id="gameFollow" href="https://www.facebook.com/adrian.loepp" target="_blank" rel="noopener">Follow me on Facebook</a>
   </section>
@@ -230,25 +239,37 @@ var FALLBACK_URL="https://workwithadrian.github.io/history-mystery/";
 var MAX_TRIES=3;
 var SET_SIZE=5;
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-/* Daily puzzles keyed by local date MM-DD. Years stay hidden until the reveal. */
+var MON_FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* Century of a year: 1520 -> 16 (16th century CE). Negative years are BCE, same numbering. Ready for a future century picker; today's daily five stays mixed-era. */
+function centuryOf(year){
+  if(year>0) return Math.ceil(year/100);
+  if(year<0) return Math.ceil(-year/100);
+  return 1;
+}
+function eraOf(year){return year<0?"BCE":"CE";}
+/* Daily puzzles keyed by local date MM-DD. Years stay hidden until the reveal. Each event is tagged with year, century, and era. */
 var PUZZLES={
   "11-28":[
-    {id:"e1520",year:1520,clue:"After 38 days in a winding strait, an expedition sails into a calm sea.",hint:"They named the ocean for how peaceful it looked.",what:"Ferdinand Magellan's expedition completes the first passage through the Strait of Magellan and enters the Pacific Ocean."},
-    {id:"e1814",year:1814,clue:"A London newspaper becomes the first to be printed by steam.",hint:"The press was built by two German inventors.",what:"Overnight, The Times of London is printed for the first time on a steam-powered press built by Koenig and Bauer."},
-    {id:"e1925",year:1925,clue:"A Saturday barn dance goes on the air from Nashville.",hint:"It later took a much more famous name.",what:"Nashville's WSM Barn Dance begins broadcasting; it later becomes the Grand Ole Opry."},
-    {id:"e1967",year:1967,clue:"A radio signal from the sky is found to pulse, steadily, once a second or so.",hint:"A graduate student was the first to notice it.",what:"Jocelyn Bell Burnell discovers the first pulsar, PSR B1919+21, later announced with Antony Hewish."},
-    {id:"e1989",year:1989,clue:"After weeks of protest, a ruling party in Central Europe agrees to give up its monopoly on power.",hint:"The change stayed mostly peaceful, and took its name from that.",what:"In Czechoslovakia's Velvet Revolution, the Communist Party announces it will give up its monopoly on political power."}
+    {id:"e1520",year:1520,century:16,era:"CE",clue:"After 38 days in a winding strait, an expedition sails into a calm sea.",hint:"They named the ocean for how peaceful it looked.",what:"Ferdinand Magellan's expedition completes the first passage through the Strait of Magellan and enters the Pacific Ocean."},
+    {id:"e1814",year:1814,century:19,era:"CE",clue:"A London newspaper becomes the first to be printed by steam.",hint:"The press was built by two German inventors.",what:"Overnight, The Times of London is printed for the first time on a steam-powered press built by Koenig and Bauer."},
+    {id:"e1925",year:1925,century:20,era:"CE",clue:"A Saturday barn dance goes on the air from Nashville.",hint:"It later took a much more famous name.",what:"Nashville's WSM Barn Dance begins broadcasting; it later becomes the Grand Ole Opry."},
+    {id:"e1967",year:1967,century:20,era:"CE",clue:"A radio signal from the sky is found to pulse, steadily, once a second or so.",hint:"A graduate student was the first to notice it.",what:"Jocelyn Bell Burnell discovers the first pulsar, PSR B1919+21, later announced with Antony Hewish."},
+    {id:"e1989",year:1989,century:20,era:"CE",clue:"After weeks of protest, a ruling party in Central Europe agrees to give up its monopoly on power.",hint:"The change stayed mostly peaceful, and took its name from that.",what:"In Czechoslovakia's Velvet Revolution, the Communist Party announces it will give up its monopoly on political power."}
   ]
 };
 function pad2(n){return (n<10?"0":"")+n;}
 function keyFromDate(d){return pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
 function prettyKey(key){var p=key.split("-");return MON[+p[0]-1]+" "+(+p[1]);}
+function prettyFull(key){var p=key.split("-");return MON_FULL[+p[0]-1]+" "+(+p[1]);}
 var forceKey=null;
 function todayKey(){return forceKey||keyFromDate(new Date());}
 function puzzleFor(key){
   var raw=PUZZLES[key];
   if(!raw) return null;
-  return raw.map(function(x){return {id:x.id,year:x.year,clue:x.clue,hint:x.hint,what:x.what,name:x.clue};});
+  return raw.map(function(x){
+    var year=x.year;
+    return {id:x.id,year:year,century:(x.century!=null?x.century:centuryOf(year)),era:x.era||eraOf(year),clue:x.clue,hint:x.hint,what:x.what,name:x.clue};
+  });
 }
 function byYear(a,b){return a.year-b.year;}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -629,10 +650,10 @@ function start(){
   puzzleKey=todayKey();
   var items=puzzleFor(puzzleKey);
   var dateLabel=prettyKey(puzzleKey);
-  var h1=$("game").querySelector("h1");
-  if(h1) h1.innerHTML="History <span>Mystery</span>";
+  var fullDate=prettyFull(puzzleKey);
+  if($("otdDate")) $("otdDate").textContent=fullDate;
   var sub=$("sub");
-  if(sub) sub.innerHTML="Put 5 things that happened on <b>"+dateLabel+"</b> in order, <b>oldest to newest</b>. You get <b>3 rounds</b>. Greens lock, reds move. No years until you finish.";
+  if(sub) sub.innerHTML="Put them in order, <b>oldest to newest</b>. You get <b>3 rounds</b>. Greens lock, reds move. No years until you finish.";
   document.title="History Mystery · "+dateLabel+" — Flippin' Mind";
   if($("resultTitle")) $("resultTitle").textContent="History Mystery · "+dateLabel;
   if(!items||items.length<SET_SIZE){
@@ -880,6 +901,7 @@ window.__game={
   didWin:function(){return won;},
   correctNames:function(){return order.slice().sort(byYear).map(function(x){return x.name;});},
   correctYears:function(){return order.slice().sort(byYear).map(function(x){return x.year;});},
+  correctCenturies:function(){return order.slice().sort(byYear).map(function(x){return x.century;});},
   share:function(){return lastShare;},
   resultVisible:function(){return !$("result").hidden;},
   gameVisible:function(){return !$("game").hidden;},
